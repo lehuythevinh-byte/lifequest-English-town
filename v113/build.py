@@ -25,17 +25,20 @@ parts=sorted((ROOT/'v113/parts').glob('part-*.bin'))
 if len(parts)!=10: raise RuntimeError('Missing original parts')
 # Bản đồ Oriaris bị CHẶN HẲN (không vào được bằng bất kỳ cách nào).
 # Old Oriaris — Royal Capital KHÔNG nằm trong danh sách, vẫn giữ.
-REMOVED_MAPS="['oriaris-octagon','oriaris-palace']"
+REMOVED_MAPS="['oriaris-octagon','oriaris-palace','forgotten-valley']"
 # Bản đồ chỉ ẨN KHỎI MENU chọn bản đồ (vẫn đi bộ vào được theo cốt truyện):
 # North Trail 1–3, North Camp, Art District · Garden of the Three Marks (art-garden,
 # vào từ cổng phía bắc Art District) — cộng với 2 bản đồ bị chặn ở trên.
 # ET70 (english-town-past, English Town 70 năm trước) HIỆN trong menu, thay chỗ Garden.
-HIDDEN_MAPS="['oriaris-octagon','oriaris-palace','art-garden','oriaris-trail-1','oriaris-trail-2','oriaris-trail-3','oriaris-camp']"
+HIDDEN_MAPS="['oriaris-octagon','oriaris-palace','art-garden','oriaris-trail-1','oriaris-trail-2','oriaris-trail-3','oriaris-camp','forgotten-valley']"
 
 # Danh sách bản vá: (đoạn code gốc, đoạn code thay thế).
 # Tất cả đều nằm trong phần đầu file (part-000), nơi chứa code JavaScript
 # cấu hình AI của game.
 patches=[
+ # Remove Forgotten Valley from the playable registry and skip its expensive area construction.
+ ("const lqValley = new ue(window.LQValleyContent.area);\n        lqValley.obstacles = window.LQValleyContent.obstacles();\n        LQPrecisePhysics.attachArea(lqValley);\n        Se.unshift(lqValley);",
+  "const lqValley = Object.freeze({id:'forgotten-valley',disabled:true});"),
  # Đổi model AI mặc định từ Gemini sang Claude Haiku 4.5.
  ("MODEL: 'gemini-2.5-flash'", "MODEL: 'claude-haiku-4-5-20251001'"),
  # Frontend gửi yêu cầu AI tới route mới /api/claude của server.py.

@@ -60,7 +60,7 @@
     day: () => G.store()?.game?.day || 1,
   };
   // Map key from area id/name using the curriculum patterns (70 Years before Old Oriaris: both mention Oriaris).
-  const MAP_ORDER = ['years70', 'tech_co', 'wish_valley', 'vocalt', 'forgotten_valley', 'art_district', 'mineral_town', 'old_oriaris', 'english_town'];
+  const MAP_ORDER = ['years70', 'tech_co', 'wish_valley', 'vocalt', 'art_district', 'mineral_town', 'old_oriaris', 'english_town'];
   L.mapKeyOf = (area) => {
     const cur = L.data('curriculum')?.maps || {};
     const s = `${area?.id || ''} ${area?.name || ''}`;

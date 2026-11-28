@@ -84,6 +84,12 @@ function buildEngine(files) {
   const startupPath = path.join(ROOT, 'v114', 'client', 'startup.js'); files.push({ file: 'v114/client/startup.js', sha256: sha(fs.readFileSync(startupPath)) });
   const early = read(earlyPath) + '\n' + read(startupPath); // startup.js: title → login → character → intro → test → tutorial
   for (const [label, src] of [['engine', js], ['early', early]]) { try { new Function(src); } catch (e) { throw new Error(`Syntax error in ${label}: ${e.message}`); } }
+  // Keep historical evaluation data in the repository; exclude removed-map content from live learning menus.
+  if (data.curriculum?.maps) delete data.curriculum.maps.forgotten_valley;
+  if (Array.isArray(data.scenarios)) data.scenarios = data.scenarios.filter(x => x?.map !== 'forgotten_valley' && x?.map !== 'forgotten-valley');
+  else if (Array.isArray(data.scenarios?.scenarios)) data.scenarios.scenarios = data.scenarios.scenarios.filter(x => x?.map !== 'forgotten_valley' && x?.map !== 'forgotten-valley');
+  if (Array.isArray(data.placement_bank)) data.placement_bank = data.placement_bank.filter(x => x?.map !== 'forgotten_valley' && x?.map !== 'forgotten-valley');
+  else if (Array.isArray(data.placement_bank?.items)) data.placement_bank.items = data.placement_bank.items.filter(x => x?.map !== 'forgotten_valley' && x?.map !== 'forgotten-valley');
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return { js: js.replace(/<\/script/gi, '<\\/script'), css, early: early.replace(/<\/script/gi, '<\\/script'), json };
 }
