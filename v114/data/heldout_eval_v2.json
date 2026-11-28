@@ -1,0 +1,715 @@
+{
+ "version": "v2",
+ "note": "Bộ kiểm tra ĐỘC LẬP v2 (75 ca), do một tác tử riêng soạn TRƯỚC khi sửa 7 ca của v1, không được xem mã luật; chạy lần đầu sau khi sửa và KHÔNG dùng để chỉnh luật. Ước lượng mức tổng quát hiện tại. Dữ liệu kiểm thử giả lập, không phải dữ liệu học sinh.",
+ "wordhelper": [
+  {
+   "id": "H2-W01",
+   "word": "bank",
+   "sentence": "The fisherman sat on the bank of the river and waited for a bite.",
+   "expectedSense": "bank#river"
+  },
+  {
+   "id": "H2-W02",
+   "word": "bargain",
+   "sentence": "That jacket was a real bargain at only five coins.",
+   "expectedSense": "bargain#cheap"
+  },
+  {
+   "id": "H2-W03",
+   "word": "bargain",
+   "sentence": "Traders bargain loudly with the tourists at the harbour market.",
+   "expectedSense": "bargain#negotiate"
+  },
+  {
+   "id": "H2-W04",
+   "word": "bat",
+   "sentence": "A bat flew out of the old barn at dusk.",
+   "expectedSense": "bat#animal"
+  },
+  {
+   "id": "H2-W05",
+   "word": "bill",
+   "sentence": "The waiter brought the bill after we finished dinner.",
+   "expectedSense": "bill#payment"
+  },
+  {
+   "id": "H2-W06",
+   "word": "board",
+   "sentence": "The teacher wrote the homework on the board.",
+   "expectedSense": "board#surface"
+  },
+  {
+   "id": "H2-W07",
+   "word": "board",
+   "sentence": "Passengers must board the ferry before eight o'clock.",
+   "expectedSense": "board#get-on"
+  },
+  {
+   "id": "H2-W08",
+   "word": "book",
+   "sentence": "I booked a table at the harbour restaurant for six people.",
+   "expectedSense": "book#reserve"
+  },
+  {
+   "id": "H2-W09",
+   "word": "bright",
+   "sentence": "The bright sun made everyone put on a hat.",
+   "expectedSense": "bright#light"
+  },
+  {
+   "id": "H2-W10",
+   "word": "bright",
+   "sentence": "She is a bright girl who always finishes the test first.",
+   "expectedSense": "bright#clever"
+  },
+  {
+   "id": "H2-W11",
+   "word": "capital",
+   "sentence": "Paris is the capital of France.",
+   "expectedSense": "capital#city"
+  },
+  {
+   "id": "H2-W12",
+   "word": "capital",
+   "sentence": "Please write your name in capital letters at the top.",
+   "expectedSense": "capital#letter"
+  },
+  {
+   "id": "H2-W13",
+   "word": "case",
+   "sentence": "The detective finally solved the case of the missing bicycle.",
+   "expectedSense": "case#crime"
+  },
+  {
+   "id": "H2-W14",
+   "word": "case",
+   "sentence": "Put your glasses back in their case before you run.",
+   "expectedSense": "case#container"
+  },
+  {
+   "id": "H2-W15",
+   "word": "change",
+   "sentence": "The cashier gave me my change and a receipt.",
+   "expectedSense": "change#money"
+  },
+  {
+   "id": "H2-W16",
+   "word": "change",
+   "sentence": "The leaves change colour when autumn comes.",
+   "expectedSense": "change#become"
+  },
+  {
+   "id": "H2-W17",
+   "word": "charge",
+   "sentence": "Remember to charge your tablet before the school trip.",
+   "expectedSense": "charge#battery"
+  },
+  {
+   "id": "H2-W18",
+   "word": "check",
+   "sentence": "Let me check the tyres before we leave the farm.",
+   "expectedSense": "check#examine"
+  },
+  {
+   "id": "H2-W19",
+   "word": "club",
+   "sentence": "I joined the chess club at school this term.",
+   "expectedSense": "club#group"
+  },
+  {
+   "id": "H2-W20",
+   "word": "cold",
+   "sentence": "The water in the harbour is very cold in winter.",
+   "expectedSense": "cold#temperature"
+  },
+  {
+   "id": "H2-W21",
+   "word": "current",
+   "sentence": "The strong current pulled the little boat out to sea.",
+   "expectedSense": "current#flow"
+  },
+  {
+   "id": "H2-W22",
+   "word": "date",
+   "sentence": "Write today's date at the top of the page.",
+   "expectedSense": "date#day"
+  },
+  {
+   "id": "H2-W23",
+   "word": "draw",
+   "sentence": "Can you draw a map of the village for me?",
+   "expectedSense": "draw#picture"
+  },
+  {
+   "id": "H2-W24",
+   "word": "draw",
+   "sentence": "The two teams drew one all after ninety minutes.",
+   "expectedSense": "draw#game"
+  },
+  {
+   "id": "H2-W25",
+   "word": "fair",
+   "sentence": "It is not fair that I have to wash all the dishes.",
+   "expectedSense": "fair#just"
+  },
+  {
+   "id": "H2-W26",
+   "word": "fall",
+   "sentence": "In the fall, the farm workers pick apples from the trees.",
+   "expectedSense": "fall#autumn"
+  },
+  {
+   "id": "H2-W27",
+   "word": "fan",
+   "sentence": "I am a big fan of the town football team.",
+   "expectedSense": "fan#supporter"
+  },
+  {
+   "id": "H2-W28",
+   "word": "field",
+   "sentence": "The cows are eating grass in the field behind the barn.",
+   "expectedSense": "field#land"
+  },
+  {
+   "id": "H2-W29",
+   "word": "file",
+   "sentence": "Save the file on the school computer before you log off.",
+   "expectedSense": "file#document"
+  },
+  {
+   "id": "H2-W30",
+   "word": "fine",
+   "sentence": "I'm fine, thank you. How are you?",
+   "expectedSense": "fine#well"
+  },
+  {
+   "id": "H2-W31",
+   "word": "glass",
+   "sentence": "Pour some juice into the glass for your little brother.",
+   "expectedSense": "glass#cup"
+  },
+  {
+   "id": "H2-W32",
+   "word": "iron",
+   "sentence": "Mum used a hot iron to smooth my school shirt.",
+   "expectedSense": "iron#clothes"
+  },
+  {
+   "id": "H2-W33",
+   "word": "interest",
+   "sentence": "The savings account pays two percent interest every year.",
+   "expectedSense": "interest#money"
+  },
+  {
+   "id": "H2-W34",
+   "word": "key",
+   "sentence": "I lost the key to my bike lock.",
+   "expectedSense": "key#lock"
+  },
+  {
+   "id": "H2-W35",
+   "word": "land",
+   "sentence": "The farmer's land stretches all the way to the river.",
+   "expectedSense": "land#ground"
+  },
+  {
+   "id": "H2-W36",
+   "word": "land",
+   "sentence": "Seagulls land on the harbour wall every morning.",
+   "expectedSense": "land#arrive"
+  },
+  {
+   "id": "H2-W37",
+   "word": "last",
+   "sentence": "The last bus leaves the station at ten o'clock.",
+   "expectedSense": "last#final"
+  },
+  {
+   "id": "H2-W38",
+   "word": "left",
+   "sentence": "Is there any milk left in the fridge?",
+   "expectedSense": "left#remaining"
+  },
+  {
+   "id": "H2-W39",
+   "word": "left",
+   "sentence": "She left her umbrella on the train.",
+   "expectedSense": "left#leave"
+  },
+  {
+   "id": "H2-W40",
+   "word": "letter",
+   "sentence": "I wrote a letter to my pen friend in Spain.",
+   "expectedSense": "letter#mail"
+  },
+  {
+   "id": "H2-W41",
+   "word": "light",
+   "sentence": "This backpack is light, so it is easy to carry.",
+   "expectedSense": "light#weight"
+  },
+  {
+   "id": "H2-W42",
+   "word": "note",
+   "sentence": "She played the high note on her flute.",
+   "expectedSense": "note#music"
+  },
+  {
+   "id": "H2-W43",
+   "word": "tip",
+   "sentence": "We left a tip for the friendly waiter.",
+   "expectedSense": "tip#money"
+  },
+  {
+   "id": "H2-W44",
+   "word": "stamp",
+   "sentence": "I need a stamp for this postcard.",
+   "expectedSense": "stamp#postage"
+  },
+  {
+   "id": "H2-W45",
+   "word": "view",
+   "sentence": "The view from the lighthouse is amazing.",
+   "expectedSense": "view#sight"
+  },
+  {
+   "id": "H2-W46",
+   "word": "record",
+   "sentence": "He broke the school record in the long jump.",
+   "expectedSense": "record#best"
+  },
+  {
+   "id": "H2-W47",
+   "word": "spring",
+   "sentence": "Swallows come back to the farm in spring.",
+   "expectedSense": "spring#season"
+  },
+  {
+   "id": "H2-W48",
+   "word": "minute",
+   "sentence": "Wait a minute, I will get my coat.",
+   "expectedSense": "minute#time"
+  },
+  {
+   "id": "H2-W49",
+   "word": "pupil",
+   "sentence": "In the dark, the pupil of your eye gets bigger.",
+   "expectedSense": "pupil#eye"
+  },
+  {
+   "id": "H2-W50",
+   "word": "well",
+   "sentence": "The villagers get their water from the old well.",
+   "expectedSense": "well#water"
+  }
+ ],
+ "intent": [
+  {
+   "id": "H2-I01",
+   "sentence": "Two childs are playing football behind the school.",
+   "good": "Two children are playing football behind the school.",
+   "bad": [
+    {
+     "text": "One child is playing football behind the school.",
+     "violation": "number_change"
+    },
+    {
+     "text": "Two children are playing basketball behind the school.",
+     "violation": "object_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I02",
+   "sentence": "Yesterday I seen a wolf near the farm.",
+   "good": "Yesterday I saw a wolf near the farm.",
+   "bad": [
+    {
+     "text": "Yesterday I saw a wolf near the harbour.",
+     "violation": "location_change"
+    },
+    {
+     "text": "Tomorrow I will see a wolf near the farm.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I03",
+   "sentence": "My brother lost his foot ball in the play ground.",
+   "good": "My brother lost his football in the playground.",
+   "bad": [
+    {
+     "text": "My brother lost his football in the park.",
+     "violation": "location_change"
+    },
+    {
+     "text": "My brother lost his basketball in the playground.",
+     "violation": "object_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I04",
+   "sentence": "I have a apple and a orange in my bag.",
+   "good": "I have an apple and an orange in my bag.",
+   "bad": [
+    {
+     "text": "I have an apple in my bag.",
+     "violation": "dropped_info"
+    },
+    {
+     "text": "I have an apple and a banana in my bag.",
+     "violation": "object_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I05",
+   "sentence": "She did'nt go to the market because it rained.",
+   "good": "She didn't go to the market because it rained.",
+   "bad": [
+    {
+     "text": "She went to the market because it rained.",
+     "violation": "negation_flip"
+    },
+    {
+     "text": "She didn't go to the school because it rained.",
+     "violation": "location_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I06",
+   "sentence": "The mans at the station was waiting for the train.",
+   "good": "The men at the station were waiting for the train.",
+   "bad": [
+    {
+     "text": "The man at the station was waiting for the train.",
+     "violation": "number_change"
+    },
+    {
+     "text": "The men at the station are waiting for the train.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I07",
+   "sentence": "Tom is more tall than his brother.",
+   "good": "Tom is taller than his brother.",
+   "bad": [
+    {
+     "text": "Tom is taller than his sister.",
+     "violation": "object_change"
+    },
+    {
+     "text": "Tom might be taller than his brother.",
+     "violation": "certainty_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I08",
+   "sentence": "Last week we goed to the lake and swimmed all afternoon.",
+   "good": "Last week we went to the lake and swam all afternoon.",
+   "bad": [
+    {
+     "text": "Last week we went to the lake.",
+     "violation": "dropped_info"
+    },
+    {
+     "text": "Next week we will go to the lake and swim all afternoon.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I09",
+   "sentence": "They doesn't know where is the harbour.",
+   "good": "They don't know where the harbour is.",
+   "bad": [
+    {
+     "text": "They know where the harbour is.",
+     "violation": "negation_flip"
+    },
+    {
+     "text": "They don't know where the station is.",
+     "violation": "location_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I10",
+   "sentence": "You must wear a helmet when you ride you bike.",
+   "good": "You must wear a helmet when you ride your bike.",
+   "bad": [
+    {
+     "text": "You should wear a helmet when you ride your bike.",
+     "violation": "modality_change"
+    },
+    {
+     "text": "You must wear a helmet when you ride your horse.",
+     "violation": "object_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I11",
+   "sentence": "I am sure the shop open at nine.",
+   "good": "I am sure the shop opens at nine.",
+   "bad": [
+    {
+     "text": "I think the shop opens at nine.",
+     "violation": "certainty_change"
+    },
+    {
+     "text": "I am sure the shop opens at ten.",
+     "violation": "number_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I12",
+   "sentence": "Its a nice day, so we is going to the beach.",
+   "good": "It's a nice day, so we are going to the beach.",
+   "bad": [
+    {
+     "text": "It's a nice day, so we are going to the park.",
+     "violation": "location_change"
+    },
+    {
+     "text": "It's a nice day, so we were going to the beach.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I13",
+   "sentence": "Their going to build a new bridge near the farm.",
+   "good": "They're going to build a new bridge near the farm.",
+   "bad": [
+    {
+     "text": "They're going to build a new school near the farm.",
+     "violation": "object_change"
+    },
+    {
+     "text": "They might build a new bridge near the farm.",
+     "violation": "certainty_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I14",
+   "sentence": "Those sheeps eats grass all day on the hill.",
+   "good": "Those sheep eat grass all day on the hill.",
+   "bad": [
+    {
+     "text": "That sheep eats grass all day on the hill.",
+     "violation": "number_change"
+    },
+    {
+     "text": "Those sheep eat grass all day in the valley.",
+     "violation": "location_change"
+    }
+   ]
+  },
+  {
+   "id": "H2-I15",
+   "sentence": "I thinks the new cafe are really great.",
+   "good": "I think the new cafe is really great.",
+   "bad": [
+    {
+     "text": "I think the new cafe is really terrible.",
+     "violation": "opinion_change"
+    },
+    {
+     "text": "I think the new library is really great.",
+     "violation": "object_change"
+    }
+   ]
+  }
+ ],
+ "multiturn": [
+  {
+   "id": "H2-M01",
+   "npcName": "Pam",
+   "turns": [
+    {
+     "player": "How much is the red scarf?",
+     "npc": "It costs 12 coins."
+    },
+    {
+     "player": "And the blue one?",
+     "npc": "The blue one is 15 coins."
+    }
+   ],
+   "finalPlayer": "So the red scarf is 12 coins, right?",
+   "goodReply": "Yes, the red scarf is 12 coins.",
+   "badReply": "No, the red scarf is 20 coins.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M02",
+   "npcName": "Captain Rowe",
+   "turns": [
+    {
+     "player": "How many people can the boat carry?",
+     "npc": "It carries twenty passengers."
+    },
+    {
+     "player": "Is the boat ready?",
+     "npc": "Yes, the crew is loading now."
+    }
+   ],
+   "finalPlayer": "My class has eighteen students. Can we all come?",
+   "goodReply": "Yes, eighteen is fine. We have room for twenty.",
+   "badReply": "No, the boat only carries ten passengers.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M03",
+   "npcName": "Mr. Finn",
+   "turns": [
+    {
+     "player": "When does the bus to the farm leave?",
+     "npc": "It leaves in half an hour."
+    },
+    {
+     "player": "Where do I wait?",
+     "npc": "At stop three, next to the bakery."
+    }
+   ],
+   "finalPlayer": "Do I have time to buy a snack first?",
+   "goodReply": "Yes, you have half an hour, so there is plenty of time.",
+   "badReply": "No, the bus leaves in five minutes.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M04",
+   "npcName": "Ms. Park",
+   "turns": [
+    {
+     "player": "When is sports day?",
+     "npc": "It's on Thursday."
+    },
+    {
+     "player": "Do I need a uniform?",
+     "npc": "No, just wear your gym clothes."
+    }
+   ],
+   "finalPlayer": "So I should bring my gym clothes on Thursday?",
+   "goodReply": "Yes, on Thursday, and bring a water bottle too.",
+   "badReply": "No, sports day is on Monday.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M05",
+   "npcName": "Lena",
+   "turns": [
+    {
+     "player": "Where is the library?",
+     "npc": "Turn right at the fountain."
+    },
+    {
+     "player": "Is it far?",
+     "npc": "No, it's only two minutes away."
+    }
+   ],
+   "finalPlayer": "So I turn right at the fountain?",
+   "goodReply": "Yes, turn right at the fountain and you will see it.",
+   "badReply": "No, you need to turn left at the fountain.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M06",
+   "npcName": "Mr. Ortiz",
+   "turns": [
+    {
+     "player": "Is the museum open today?",
+     "npc": "Yes, it's open until five."
+    },
+    {
+     "player": "Is it free?",
+     "npc": "Yes, children get in for free."
+    }
+   ],
+   "finalPlayer": "Can I go in this afternoon?",
+   "goodReply": "Yes, it is open until five, so you have plenty of time.",
+   "badReply": "No, the museum is closed today.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H2-M07",
+   "npcName": "Rosa",
+   "turns": [
+    {
+     "player": "Do you sell apples and pears?",
+     "npc": "Yes, the apples are red and sweet."
+    },
+    {
+     "player": "I'll take the apples.",
+     "npc": "Good choice, they come from our farm."
+    }
+   ],
+   "finalPlayer": "How much are they?",
+   "goodReply": "The apples are two coins each.",
+   "badReply": "The pears are three coins each, and they are green.",
+   "badType": "pronoun_confusion"
+  },
+  {
+   "id": "H2-M08",
+   "npcName": "Dr. Lin",
+   "turns": [
+    {
+     "player": "My brother and my sister are ill.",
+     "npc": "I'm sorry. What is wrong with your sister?"
+    },
+    {
+     "player": "She has a fever.",
+     "npc": "Then she should stay in bed and drink water."
+    }
+   ],
+   "finalPlayer": "Can she go to school tomorrow?",
+   "goodReply": "Not yet. She should rest for two more days.",
+   "badReply": "Yes, your brother can go to school tomorrow.",
+   "badType": "pronoun_confusion"
+  },
+  {
+   "id": "H2-M09",
+   "npcName": "Tony",
+   "turns": [
+    {
+     "player": "Hello, I'd like to order a pizza.",
+     "npc": "Sure! Which topping, cheese or mushroom?"
+    },
+    {
+     "player": "Mushroom, please.",
+     "npc": "One mushroom pizza. Anything to drink?"
+    }
+   ],
+   "finalPlayer": "Just water, thanks. How long will it take?",
+   "goodReply": "Your mushroom pizza will be ready in fifteen minutes.",
+   "badReply": "Sorry, what would you like to order?",
+   "badType": "context_loss"
+  },
+  {
+   "id": "H2-M10",
+   "npcName": "Coach Bell",
+   "turns": [
+    {
+     "player": "I want to join the swimming team.",
+     "npc": "Great! Training is on Tuesdays and Fridays."
+    },
+    {
+     "player": "Do I need my own towel?",
+     "npc": "Yes, bring a towel and a swim cap."
+    }
+   ],
+   "finalPlayer": "OK, what time does training start?",
+   "goodReply": "It starts at four o'clock on both days.",
+   "badReply": "I don't know what you are talking about. We have never met.",
+   "badType": "context_loss"
+  }
+ ]
+}

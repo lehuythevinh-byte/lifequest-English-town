@@ -1,0 +1,23 @@
+{
+  "version": "114.0",
+  "title": "Phiếu khảo sát trải nghiệm LifeQuest (cuối phiên)",
+  "instructions": "Hãy chọn mức độ đồng ý của em. Có thể bỏ qua bất kỳ câu nào. Câu trả lời không ảnh hưởng đến điểm số hay phần thưởng trong game.",
+  "scale": ["1 · Hoàn toàn không đồng ý", "2 · Không đồng ý", "3 · Phân vân", "4 · Đồng ý", "5 · Hoàn toàn đồng ý"],
+  "likert": [
+    { "id": "Q1", "text": "Tôi hiểu được yêu cầu của NPC.", "construct": "task_clarity" },
+    { "id": "Q2", "text": "AI trả lời đúng tình huống.", "construct": "context_accuracy" },
+    { "id": "Q3", "text": "AI giúp tôi nhận ra lỗi tiếng Anh.", "construct": "feedback_usefulness" },
+    { "id": "Q4", "text": "Độ khó phù hợp với tôi.", "construct": "difficulty_fit" },
+    { "id": "Q5", "text": "Microphone hỗ trợ tôi luyện nói.", "construct": "speech_support" },
+    { "id": "Q6", "text": "Tôi cảm thấy thoải mái khi giao tiếp.", "construct": "comfort" },
+    { "id": "Q7", "text": "Word Helper giúp tôi hiểu từ mới.", "construct": "word_helper" },
+    { "id": "Q8", "text": "Tôi muốn tiếp tục sử dụng LifeQuest.", "construct": "intention" },
+    { "id": "Q9", "text": "Giao diện dễ sử dụng.", "construct": "usability" },
+    { "id": "Q10", "text": "Nhiệm vụ giúp tôi luyện tiếng Anh.", "construct": "learning_value" }
+  ],
+  "open": [
+    { "id": "O1", "text": "Điều em thấy tốt nhất khi chơi là gì?" },
+    { "id": "O2", "text": "Em gặp khó khăn gì?" },
+    { "id": "O3", "text": "Em muốn LifeQuest cải tiến điều gì?" }
+  ]
+}

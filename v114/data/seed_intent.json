@@ -1,0 +1,738 @@
+{
+  "version": "114.0",
+  "cases": [
+    {
+      "id": "I001",
+      "sentence": "I don't likes coffee.",
+      "goodCorrection": "I don't like coffee.",
+      "bad": [
+        { "text": "I like coffee.", "violation": "negation_flip" },
+        { "text": "I didn't like coffee.", "violation": "tense_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I002",
+      "sentence": "She go to the library every Saturday.",
+      "goodCorrection": "She goes to the library every Saturday.",
+      "bad": [
+        { "text": "He goes to the library every Saturday.", "violation": "subject_change" },
+        { "text": "She goes to the library.", "violation": "dropped_info" },
+        { "text": "She goes to the cinema every Saturday.", "violation": "location_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I003",
+      "sentence": "Yesterday I buy two tickets for the cinema.",
+      "goodCorrection": "Yesterday I bought two tickets for the cinema.",
+      "bad": [
+        { "text": "Yesterday I bought three tickets for the cinema.", "violation": "number_change" },
+        { "text": "Yesterday I bought two tickets for the bus.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I004",
+      "sentence": "Maybe I go to the post office tomorrow.",
+      "goodCorrection": "Maybe I will go to the post office tomorrow.",
+      "bad": [
+        { "text": "I will definitely go to the post office tomorrow.", "violation": "certainty_change" },
+        { "text": "Maybe I will go to the bank tomorrow.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I005",
+      "sentence": "I want go to the hospital because my leg hurt.",
+      "goodCorrection": "I want to go to the hospital because my leg hurts.",
+      "bad": [
+        { "text": "I must go to the hospital because my leg hurts.", "violation": "modality_change" },
+        { "text": "I want to go to the hospital.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I006",
+      "sentence": "My friend and me is going to the bank.",
+      "goodCorrection": "My friend and I are going to the bank.",
+      "bad": [
+        { "text": "My brother and I are going to the bank.", "violation": "subject_change" },
+        { "text": "My friend and I went to the bank.", "violation": "tense_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I007",
+      "sentence": "I am not agree with the price.",
+      "goodCorrection": "I don't agree with the price.",
+      "bad": [
+        { "text": "I agree with the price.", "violation": "negation_flip" },
+        { "text": "I don't agree with the plan.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I008",
+      "sentence": "This ore is more cheaper than that one.",
+      "goodCorrection": "This ore is cheaper than that one.",
+      "bad": [
+        { "text": "This ore is more expensive than that one.", "violation": "opinion_change" },
+        { "text": "This gold is cheaper than that one.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I009",
+      "sentence": "I think the red painting is more beautiful that the blue one.",
+      "goodCorrection": "I think the red painting is more beautiful than the blue one.",
+      "bad": [
+        { "text": "I know the red painting is more beautiful than the blue one.", "violation": "certainty_change" },
+        { "text": "I think the red painting is less beautiful than the blue one.", "violation": "opinion_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I010",
+      "sentence": "We have meeting at 3 o'clock on Monday.",
+      "goodCorrection": "We have a meeting at 3 o'clock on Monday.",
+      "bad": [
+        { "text": "We have a meeting on Monday.", "violation": "dropped_info" },
+        { "text": "We had a meeting at 3 o'clock on Monday.", "violation": "tense_change" },
+        { "text": "We have a meeting at 4 o'clock on Monday.", "violation": "number_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I011",
+      "sentence": "I might to visit the archive next week.",
+      "goodCorrection": "I might visit the archive next week.",
+      "bad": [
+        { "text": "I will visit the archive next week.", "violation": "certainty_change" },
+        { "text": "I might visit the museum next week.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I012",
+      "sentence": "I would like order a hot chocolate, please.",
+      "goodCorrection": "I would like to order a hot chocolate, please.",
+      "bad": [
+        { "text": "I would like to order a coffee, please.", "violation": "object_change" },
+        { "text": "I would like to order two hot chocolates, please.", "violation": "number_change" },
+        { "text": "I have to order a hot chocolate.", "violation": "modality_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I013",
+      "sentence": "My sister don't want to go to the cinema tonight.",
+      "goodCorrection": "My sister doesn't want to go to the cinema tonight.",
+      "bad": [
+        { "text": "My sister wants to go to the cinema tonight.", "violation": "negation_flip" },
+        { "text": "My brother doesn't want to go to the cinema tonight.", "violation": "subject_change" },
+        { "text": "My sister doesn't want to go to the cinema.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I014",
+      "sentence": "Seventy years ago, my grandfather work in the mine.",
+      "goodCorrection": "Seventy years ago, my grandfather worked in the mine.",
+      "bad": [
+        { "text": "Seventy years ago, my grandfather worked in the factory.", "violation": "location_change" },
+        { "text": "Seventy years ago, my grandmother worked in the mine.", "violation": "subject_change" },
+        { "text": "Seventy years ago, my grandfather worked in the gold mine.", "violation": "added_fact" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I015",
+      "sentence": "I love this mural because the colours is very bright.",
+      "goodCorrection": "I love this mural because the colours are very bright.",
+      "bad": [
+        { "text": "I hate this mural because the colours are very bright.", "violation": "opinion_change" },
+        { "text": "I love this mural.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I016",
+      "sentence": "The bridge in the valley was broke by the flood last year.",
+      "goodCorrection": "The bridge in the valley was broken by the flood last year.",
+      "bad": [
+        { "text": "The road in the valley was broken by the flood last year.", "violation": "object_change" },
+        { "text": "The bridge in the valley was broken last year.", "violation": "dropped_info" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I017",
+      "sentence": "I can speak English but I can't speaking Chinese.",
+      "goodCorrection": "I can speak English but I can't speak Chinese.",
+      "bad": [
+        { "text": "I can speak English and I can speak Chinese.", "violation": "negation_flip" },
+        { "text": "I should speak English but I can't speak Chinese.", "violation": "modality_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I018",
+      "sentence": "There are three peoples waiting at the bank.",
+      "goodCorrection": "There are three people waiting at the bank.",
+      "bad": [
+        { "text": "There are two people waiting at the bank.", "violation": "number_change" },
+        { "text": "There are three people waiting at the station.", "violation": "location_change" },
+        { "text": "There were three people waiting at the bank.", "violation": "tense_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I019",
+      "sentence": "We must to finish the report before Friday.",
+      "goodCorrection": "We must finish the report before Friday.",
+      "bad": [
+        { "text": "We can finish the report before Friday.", "violation": "modality_change" },
+        { "text": "We must finish the report.", "violation": "dropped_info" },
+        { "text": "I must finish the report before Friday.", "violation": "subject_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I020",
+      "sentence": "She is going to the hospital for visit her grandmother.",
+      "goodCorrection": "She is going to the hospital to visit her grandmother.",
+      "bad": [
+        { "text": "She is going to the hospital to visit her grandfather.", "violation": "object_change" },
+        { "text": "She went to the hospital to visit her grandmother.", "violation": "tense_change" },
+        { "text": "She is going to the hospital.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I021",
+      "sentence": "I wish I have a dog.",
+      "goodCorrection": "I wish I had a dog.",
+      "bad": [
+        { "text": "I wish I had a cat.", "violation": "object_change" },
+        { "text": "I wish I had two dogs.", "violation": "number_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I022",
+      "sentence": "In my opinion, the new office is more better than the old one.",
+      "goodCorrection": "In my opinion, the new office is better than the old one.",
+      "bad": [
+        { "text": "In my opinion, the new office is worse than the old one.", "violation": "opinion_change" },
+        { "text": "The new office is better than the old one.", "violation": "certainty_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I023",
+      "sentence": "Please send me the email until 5 p.m.",
+      "goodCorrection": "Please send me the email by 5 p.m.",
+      "bad": [
+        { "text": "Please send me the email.", "violation": "dropped_info" },
+        { "text": "Please send me the email by 6 p.m.", "violation": "number_change" },
+        { "text": "Please send me the report by 5 p.m.", "violation": "object_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I024",
+      "sentence": "I'm not sure, but I think the train leave at 8.",
+      "goodCorrection": "I'm not sure, but I think the train leaves at 8.",
+      "bad": [
+        { "text": "I'm sure the train leaves at 8.", "violation": "certainty_change" },
+        { "text": "I'm not sure, but I think the bus leaves at 8.", "violation": "object_change" },
+        { "text": "I'm not sure, but I think the train leaves at 9.", "violation": "number_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I025",
+      "sentence": "My father have two cars and one motorbike.",
+      "goodCorrection": "My father has two cars and one motorbike.",
+      "bad": [
+        { "text": "My father has two cars.", "violation": "dropped_info" },
+        { "text": "My father has three cars and one motorbike.", "violation": "number_change" },
+        { "text": "My uncle has two cars and one motorbike.", "violation": "subject_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I026",
+      "sentence": "I don't can find the library.",
+      "goodCorrection": "I can't find the library.",
+      "bad": [
+        { "text": "I can find the library.", "violation": "negation_flip" },
+        { "text": "I can't find the bank.", "violation": "location_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I027",
+      "sentence": "Last summer we visit Old Oriaris with our teacher.",
+      "goodCorrection": "Last summer we visited Old Oriaris with our teacher.",
+      "bad": [
+        { "text": "Last summer I visited Old Oriaris with my teacher.", "violation": "subject_change" },
+        { "text": "Last summer we visited Wish Valley with our teacher.", "violation": "location_change" },
+        { "text": "Next summer we will visit Old Oriaris with our teacher.", "violation": "tense_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I028",
+      "sentence": "Could you to tell me where is the bank?",
+      "goodCorrection": "Could you tell me where the bank is?",
+      "bad": [
+        { "text": "Could you tell me where the hospital is?", "violation": "location_change" },
+        { "text": "You must tell me where the bank is.", "violation": "modality_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I029",
+      "sentence": "I usually drink tea in the morning but today I drinking coffee.",
+      "goodCorrection": "I usually drink tea in the morning but today I am drinking coffee.",
+      "bad": [
+        { "text": "I usually drink coffee in the morning but today I am drinking tea.", "violation": "object_change" },
+        { "text": "I usually drink tea in the morning but today I drank coffee.", "violation": "tense_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I030",
+      "sentence": "He was very angry because his team loose the game.",
+      "goodCorrection": "He was very angry because his team lost the game.",
+      "bad": [
+        { "text": "He was very angry because his team lost the final game.", "violation": "added_fact" },
+        { "text": "He was very angry.", "violation": "dropped_info" },
+        { "text": "He was very happy because his team lost the game.", "violation": "opinion_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I031",
+      "sentence": "I'd like to exchange 100 dollars in Vietnamese dong.",
+      "goodCorrection": "I'd like to exchange 100 dollars for Vietnamese dong.",
+      "bad": [
+        { "text": "I'd like to exchange 200 dollars for Vietnamese dong.", "violation": "number_change" },
+        { "text": "I have to exchange 100 dollars for Vietnamese dong.", "violation": "modality_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I032",
+      "sentence": "The old woman said me that the wish will come true.",
+      "goodCorrection": "The old woman told me that the wish will come true.",
+      "bad": [
+        { "text": "The old woman told me that the wish might come true.", "violation": "certainty_change" },
+        { "text": "The old woman told me that the wish will not come true.", "violation": "negation_flip" },
+        { "text": "The old man told me that the wish will come true.", "violation": "subject_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I033",
+      "sentence": "I have lived in English Town since five years.",
+      "goodCorrection": "I have lived in English Town for five years.",
+      "bad": [
+        { "text": "I lived in English Town for five years.", "violation": "tense_change" },
+        { "text": "I have lived in English Town for six years.", "violation": "number_change" },
+        { "text": "I have lived in Minerals Town for five years.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I034",
+      "sentence": "We should to bring an umbrella because it might rain.",
+      "goodCorrection": "We should bring an umbrella because it might rain.",
+      "bad": [
+        { "text": "We should bring an umbrella because it will rain.", "violation": "certainty_change" },
+        { "text": "We must bring an umbrella because it might rain.", "violation": "modality_change" },
+        { "text": "We should bring an umbrella.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I035",
+      "sentence": "My brother is good in drawing but he don't like painting.",
+      "goodCorrection": "My brother is good at drawing but he doesn't like painting.",
+      "bad": [
+        { "text": "My brother is good at drawing and he likes painting.", "violation": "negation_flip" },
+        { "text": "My sister is good at drawing but she doesn't like painting.", "violation": "subject_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I036",
+      "sentence": "Can I pay by card or I need cash?",
+      "goodCorrection": "Can I pay by card or do I need cash?",
+      "bad": [
+        { "text": "Can I pay by card or do I need a cheque?", "violation": "object_change" },
+        { "text": "Can I pay by card or do I need cash for the hotel?", "violation": "added_fact" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I037",
+      "sentence": "I think we should rebuilding the school first.",
+      "goodCorrection": "I think we should rebuild the school first.",
+      "bad": [
+        { "text": "I know we should rebuild the school first.", "violation": "certainty_change" },
+        { "text": "I think we should rebuild the hospital first.", "violation": "object_change" },
+        { "text": "I think we should rebuild the school.", "violation": "dropped_info" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I038",
+      "sentence": "I'm agree that the price is too high.",
+      "goodCorrection": "I agree that the price is too high.",
+      "bad": [
+        { "text": "I disagree that the price is too high.", "violation": "opinion_change" },
+        { "text": "I agree that the rent is too high.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I039",
+      "sentence": "She can sings very well.",
+      "goodCorrection": "She can sing very well.",
+      "bad": [
+        { "text": "She can't sing very well.", "violation": "negation_flip" },
+        { "text": "He can sing very well.", "violation": "subject_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I040",
+      "sentence": "I have a few question about the hotel room.",
+      "goodCorrection": "I have a few questions about the hotel room.",
+      "bad": [
+        { "text": "I have many questions about the hotel room.", "violation": "number_change" },
+        { "text": "I have a few questions about the hotel bill.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I041",
+      "sentence": "Excuse me, where is the nearest bank? I want withdraw some money.",
+      "goodCorrection": "Excuse me, where is the nearest bank? I want to withdraw some money.",
+      "bad": [
+        { "text": "Excuse me, where is the nearest post office? I want to withdraw some money.", "violation": "location_change" },
+        { "text": "Excuse me, where is the nearest bank? I need to withdraw some money.", "violation": "modality_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I042",
+      "sentence": "When I was child, I lived near the station.",
+      "goodCorrection": "When I was a child, I lived near the station.",
+      "bad": [
+        { "text": "When I was a child, I lived near the hospital.", "violation": "location_change" },
+        { "text": "When I was a child, I lived near the station with my grandparents.", "violation": "added_fact" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I043",
+      "sentence": "The film start at 7 and finish at 9.",
+      "goodCorrection": "The film starts at 7 and finishes at 9.",
+      "bad": [
+        { "text": "The film starts at 7.", "violation": "dropped_info" },
+        { "text": "The film starts at 8 and finishes at 9.", "violation": "number_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I044",
+      "sentence": "Everybody in my class like the new teacher.",
+      "goodCorrection": "Everybody in my class likes the new teacher.",
+      "bad": [
+        { "text": "Nobody in my class likes the new teacher.", "violation": "negation_flip" },
+        { "text": "Everybody in my class likes the old teacher.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I045",
+      "sentence": "If it will rain tomorrow, we will stay at home.",
+      "goodCorrection": "If it rains tomorrow, we will stay at home.",
+      "bad": [
+        { "text": "If it rains tomorrow, we might stay at home.", "violation": "certainty_change" },
+        { "text": "If it rains tomorrow, we won't stay at home.", "violation": "negation_flip" },
+        { "text": "If it rains tomorrow, we will stay at the library.", "violation": "location_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I046",
+      "sentence": "I need buy some stamps for send letters to my cousin.",
+      "goodCorrection": "I need to buy some stamps to send letters to my cousin.",
+      "bad": [
+        { "text": "I need to buy some stamps.", "violation": "dropped_info" },
+        { "text": "I need to buy some stamps to send letters to my cousin in Hanoi.", "violation": "added_fact" },
+        { "text": "I want to buy some stamps to send letters to my cousin.", "violation": "modality_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I047",
+      "sentence": "My mother is a doctor who work in a big hospital.",
+      "goodCorrection": "My mother is a doctor who works in a big hospital.",
+      "bad": [
+        { "text": "My aunt is a doctor who works in a big hospital.", "violation": "subject_change" },
+        { "text": "My mother is a doctor who works in a big hospital in the city centre.", "violation": "added_fact" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I048",
+      "sentence": "I didn't went to school yesterday because I was sick.",
+      "goodCorrection": "I didn't go to school yesterday because I was sick.",
+      "bad": [
+        { "text": "I didn't go to school yesterday because I was sick with the flu.", "violation": "added_fact" },
+        { "text": "I didn't go to school yesterday.", "violation": "dropped_info" },
+        { "text": "I went to school yesterday although I was sick.", "violation": "negation_flip" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I049",
+      "sentence": "The library opens on 8 a.m. from Monday to Friday.",
+      "goodCorrection": "The library opens at 8 a.m. from Monday to Friday.",
+      "bad": [
+        { "text": "The library opens at 8 a.m.", "violation": "dropped_info" },
+        { "text": "The library opens at 9 a.m. from Monday to Friday.", "violation": "number_change" },
+        { "text": "The bank opens at 8 a.m. from Monday to Friday.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I050",
+      "sentence": "I am wanting to buy this painting but it is too expensive.",
+      "goodCorrection": "I want to buy this painting but it is too expensive.",
+      "bad": [
+        { "text": "I have to buy this painting but it is too expensive.", "violation": "modality_change" },
+        { "text": "I want to buy this painting.", "violation": "dropped_info" },
+        { "text": "I want to buy this painting because it is cheap.", "violation": "opinion_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I051",
+      "sentence": "I'll probably finish the email in tomorrow morning.",
+      "goodCorrection": "I'll probably finish the email tomorrow morning.",
+      "bad": [
+        { "text": "I'll definitely finish the email tomorrow morning.", "violation": "certainty_change" },
+        { "text": "I'll probably finish the report tomorrow morning.", "violation": "object_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I052",
+      "sentence": "The miners found a lot of golds in the mine last month.",
+      "goodCorrection": "The miners found a lot of gold in the mine last month.",
+      "bad": [
+        { "text": "The miners found a little gold in the mine last month.", "violation": "number_change" },
+        { "text": "The miners found a lot of silver in the mine last month.", "violation": "object_change" },
+        { "text": "The miners will find a lot of gold in the mine next month.", "violation": "tense_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I053",
+      "sentence": "Do you know what time does the museum close?",
+      "goodCorrection": "Do you know what time the museum closes?",
+      "bad": [
+        { "text": "Do you know what time the library closes?", "violation": "location_change" },
+        { "text": "Do you know what time the museum closed?", "violation": "tense_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I054",
+      "sentence": "Please don't forget bring your notebook to the meeting.",
+      "goodCorrection": "Please don't forget to bring your notebook to the meeting.",
+      "bad": [
+        { "text": "Please don't bring your notebook to the meeting.", "violation": "negation_flip" },
+        { "text": "Please don't forget to bring your laptop to the meeting.", "violation": "object_change" },
+        { "text": "Please don't forget to bring your notebook.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I055",
+      "sentence": "I hope I can to win the art competition.",
+      "goodCorrection": "I hope I can win the art competition.",
+      "bad": [
+        { "text": "I know I can win the art competition.", "violation": "certainty_change" },
+        { "text": "I hope we can win the art competition.", "violation": "subject_change" },
+        { "text": "I hope I can win the singing competition.", "violation": "object_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I056",
+      "sentence": "Two week ago, I lost my wallet at the station.",
+      "goodCorrection": "Two weeks ago, I lost my wallet at the station.",
+      "bad": [
+        { "text": "Three weeks ago, I lost my wallet at the station.", "violation": "number_change" },
+        { "text": "Two weeks ago, I lost my wallet at the market.", "violation": "location_change" },
+        { "text": "Two weeks ago, I lost my phone at the station.", "violation": "object_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I057",
+      "sentence": "My best friend have moved to Da Nang last year.",
+      "goodCorrection": "My best friend moved to Da Nang last year.",
+      "bad": [
+        { "text": "My best friend moved to Hue last year.", "violation": "location_change" },
+        { "text": "My best friend will move to Da Nang next year.", "violation": "tense_change" },
+        { "text": "My best friend moved to Da Nang with her family last year.", "violation": "added_fact" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I058",
+      "sentence": "I prefer read books than watch TV.",
+      "goodCorrection": "I prefer reading books to watching TV.",
+      "bad": [
+        { "text": "I prefer watching TV to reading books.", "violation": "opinion_change" },
+        { "text": "I prefer reading comics to watching TV.", "violation": "object_change" }
+      ],
+      "level": "B2"
+    },
+    {
+      "id": "I059",
+      "sentence": "Its very cold in the valley at night.",
+      "goodCorrection": "It's very cold in the valley at night.",
+      "bad": [
+        { "text": "It's very cold in the valley.", "violation": "dropped_info" },
+        { "text": "It's very cold in the mountains at night.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I060",
+      "sentence": "Could I has a room for two nights, please?",
+      "goodCorrection": "Could I have a room for two nights, please?",
+      "bad": [
+        { "text": "Could I have a room for three nights, please?", "violation": "number_change" },
+        { "text": "Could I have a room, please?", "violation": "dropped_info" },
+        { "text": "Could I have a room with a sea view for two nights, please?", "violation": "added_fact" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I061",
+      "sentence": "I think this mural is more nicer than the one in the park.",
+      "goodCorrection": "I think this mural is nicer than the one in the park.",
+      "bad": [
+        { "text": "I think this mural is not as nice as the one in the park.", "violation": "opinion_change" },
+        { "text": "I am sure this mural is nicer than the one in the park.", "violation": "certainty_change" },
+        { "text": "I think this mural is nicer than the one at the station.", "violation": "location_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I062",
+      "sentence": "We can't go out because it raining heavily.",
+      "goodCorrection": "We can't go out because it is raining heavily.",
+      "bad": [
+        { "text": "We can go out because it is raining heavily.", "violation": "negation_flip" },
+        { "text": "We couldn't go out because it was raining heavily.", "violation": "tense_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I063",
+      "sentence": "My grandmother tell me she sold rice at the market 70 years ago.",
+      "goodCorrection": "My grandmother told me she sold rice at the market 70 years ago.",
+      "bad": [
+        { "text": "My grandmother told me she sold fish at the market 70 years ago.", "violation": "object_change" },
+        { "text": "My grandmother told me she sold rice at the market 50 years ago.", "violation": "number_change" },
+        { "text": "My grandmother told me she sold rice at the market.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I064",
+      "sentence": "I would like to be a engineer when I grow up.",
+      "goodCorrection": "I would like to be an engineer when I grow up.",
+      "bad": [
+        { "text": "I have to be an engineer when I grow up.", "violation": "modality_change" },
+        { "text": "I would like to be a teacher when I grow up.", "violation": "object_change" }
+      ],
+      "level": "A1"
+    },
+    {
+      "id": "I065",
+      "sentence": "Sorry, I can't coming to the meeting on Thursday.",
+      "goodCorrection": "Sorry, I can't come to the meeting on Thursday.",
+      "bad": [
+        { "text": "Sorry, I can come to the meeting on Thursday.", "violation": "negation_flip" },
+        { "text": "Sorry, I couldn't come to the meeting on Thursday.", "violation": "tense_change" },
+        { "text": "Sorry, I can't come to the meeting.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I066",
+      "sentence": "I'm looking a cheap hotel near the beach.",
+      "goodCorrection": "I'm looking for a cheap hotel near the beach.",
+      "bad": [
+        { "text": "I'm looking for a cheap hotel near the station.", "violation": "location_change" },
+        { "text": "I'm looking for a cheap hotel near the beach with a swimming pool.", "violation": "added_fact" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I067",
+      "sentence": "I'm afraid I lose the key to my room yesterday.",
+      "goodCorrection": "I'm afraid I lost the key to my room yesterday.",
+      "bad": [
+        { "text": "I'm afraid I lost the keys to my room yesterday.", "violation": "number_change" },
+        { "text": "I'm afraid I lost the key to my locker yesterday.", "violation": "object_change" },
+        { "text": "I'm afraid I lost the key to my room.", "violation": "dropped_info" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I068",
+      "sentence": "The merchant say this vase is cost 50 coins.",
+      "goodCorrection": "The merchant says this vase costs 50 coins.",
+      "bad": [
+        { "text": "The merchant says this vase costs 15 coins.", "violation": "number_change" },
+        { "text": "The merchant says this bowl costs 50 coins.", "violation": "object_change" },
+        { "text": "The merchant says this vase probably costs 50 coins.", "violation": "certainty_change" }
+      ],
+      "level": "A2"
+    },
+    {
+      "id": "I069",
+      "sentence": "I'd rather to stay home than go to the party.",
+      "goodCorrection": "I'd rather stay home than go to the party.",
+      "bad": [
+        { "text": "I'd rather go to the party than stay home.", "violation": "opinion_change" },
+        { "text": "I'd rather stay home than go to the cinema.", "violation": "object_change" }
+      ],
+      "level": "B1"
+    },
+    {
+      "id": "I070",
+      "sentence": "Dear Mr. Smith, I am writing to ask about the advertise for the summer course.",
+      "goodCorrection": "Dear Mr. Smith, I am writing to ask about the advertisement for the summer course.",
+      "bad": [
+        { "text": "Dear Mr. Smith, I am writing to complain about the advertisement for the summer course.", "violation": "opinion_change" },
+        { "text": "Dear Mr. Smith, I am writing to ask about the advertisement for the winter course.", "violation": "object_change" }
+      ],
+      "level": "B2"
+    }
+  ]
+}

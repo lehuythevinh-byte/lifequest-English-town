@@ -1,0 +1,41 @@
+# Mẫu cấu hình Render cho V114 (Node). render.yaml là tệp gốc V113 (Python).
+# Dùng: đổi tên tệp này thành render.yaml trên nhánh triển khai, hoặc nhập lệnh build/start dưới đây vào Render Dashboard.
+# Mặc định AI TẮT; không tự phát sinh chi phí.
+services:
+  - type: web
+    name: lifequest-v114
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev && node v114/build.cjs
+    startCommand: node server_v114.cjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ENABLE_PUBLIC_AI
+        value: "0"
+      - key: ACCESS_CODE
+        sync: false
+      - key: DAILY_BUDGET_USD
+        value: "2"
+      - key: AI_DAILY_LIMIT
+        value: "500"
+      - key: AI_MAX_REQUEST_KB
+        value: "64"
+      # Cơ sở dữ liệu quản trị + tài khoản người chơi (Supabase). Nhập trực tiếp trên Render Dashboard.
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: PUBLIC_ORIGIN
+        sync: false
+      - key: LQ_OWNER_USERNAME
+        sync: false
+      - key: LQ_OWNER_PASSWORD
+        sync: false

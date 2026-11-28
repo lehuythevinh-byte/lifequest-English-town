@@ -1,0 +1,475 @@
+{
+ "version": "114.0",
+ "note": "Bộ held-out v1 (55 ca). ĐÃ DÙNG ĐỂ CHỈNH LUẬT ở V114.0.2 (sửa 7 ca sai) nên nay chỉ còn là bộ kiểm tra hồi quy, không còn đo được mức tổng quát. Dữ liệu kiểm thử giả lập, không phải dữ liệu học sinh.",
+ "wordhelper": [
+  {
+   "id": "H-W01",
+   "word": "bank",
+   "sentence": "Mum opened a savings account at the bank near the post office.",
+   "expectedSense": "bank#finance"
+  },
+  {
+   "id": "H-W02",
+   "word": "bank",
+   "sentence": "Ducks were resting on the muddy bank after the flood.",
+   "expectedSense": "bank#river"
+  },
+  {
+   "id": "H-W03",
+   "word": "watch",
+   "sentence": "Grandpa gave me his old silver watch for my birthday.",
+   "expectedSense": "watch#clock"
+  },
+  {
+   "id": "H-W04",
+   "word": "watch",
+   "sentence": "Let's watch the fireworks from the bridge tonight.",
+   "expectedSense": "watch#look"
+  },
+  {
+   "id": "H-W05",
+   "word": "light",
+   "sentence": "Can you turn on the light? It's too dark to read.",
+   "expectedSense": "light#lamp"
+  },
+  {
+   "id": "H-W06",
+   "word": "light",
+   "sentence": "This tent is light enough to carry up the hill.",
+   "expectedSense": "light#weight"
+  },
+  {
+   "id": "H-W07",
+   "word": "ring",
+   "sentence": "She wears a gold ring on her finger.",
+   "expectedSense": "ring#jewelry"
+  },
+  {
+   "id": "H-W08",
+   "word": "ring",
+   "sentence": "Please ring the bell when you arrive.",
+   "expectedSense": "ring#sound"
+  },
+  {
+   "id": "H-W09",
+   "word": "book",
+   "sentence": "We need to book a room before the festival weekend.",
+   "expectedSense": "book#reserve"
+  },
+  {
+   "id": "H-W10",
+   "word": "train",
+   "sentence": "The coach trains the team every Saturday morning.",
+   "expectedSense": "train#practice"
+  },
+  {
+   "id": "H-W11",
+   "word": "train",
+   "sentence": "The night train to Minerals Town leaves at nine.",
+   "expectedSense": "train#vehicle"
+  },
+  {
+   "id": "H-W12",
+   "word": "fly",
+   "sentence": "A fly landed on my sandwich and I chased it away.",
+   "expectedSense": "fly#insect"
+  },
+  {
+   "id": "H-W13",
+   "word": "fly",
+   "sentence": "Birds fly south when the weather gets cold.",
+   "expectedSense": "fly#move"
+  },
+  {
+   "id": "H-W14",
+   "word": "match",
+   "sentence": "He struck a match to light the old candle.",
+   "expectedSense": "match#fire"
+  },
+  {
+   "id": "H-W15",
+   "word": "match",
+   "sentence": "Our school won the football match last Sunday.",
+   "expectedSense": "match#game"
+  },
+  {
+   "id": "H-W16",
+   "word": "park",
+   "sentence": "You can park your bike next to the library.",
+   "expectedSense": "park#car"
+  },
+  {
+   "id": "H-W17",
+   "word": "kind",
+   "sentence": "What kind of music do you like best?",
+   "expectedSense": "kind#type"
+  },
+  {
+   "id": "H-W18",
+   "word": "kind",
+   "sentence": "It was very kind of you to help the old man.",
+   "expectedSense": "kind#nice"
+  },
+  {
+   "id": "H-W19",
+   "word": "left",
+   "sentence": "There are only two tickets left for the concert.",
+   "expectedSense": "left#remaining"
+  },
+  {
+   "id": "H-W20",
+   "word": "left",
+   "sentence": "Turn left at the bakery and walk straight on.",
+   "expectedSense": "left#direction"
+  },
+  {
+   "id": "H-W21",
+   "word": "rest",
+   "sentence": "Take the rest of the cake home with you.",
+   "expectedSense": "rest#remaining"
+  },
+  {
+   "id": "H-W22",
+   "word": "rest",
+   "sentence": "You should rest after such a long walk.",
+   "expectedSense": "rest#relax"
+  },
+  {
+   "id": "H-W23",
+   "word": "plant",
+   "sentence": "We will plant tomatoes in the garden this spring.",
+   "expectedSense": "plant#put-in"
+  },
+  {
+   "id": "H-W24",
+   "word": "point",
+   "sentence": "Don't point at people, it's rude.",
+   "expectedSense": "point#gesture"
+  },
+  {
+   "id": "H-W25",
+   "word": "point",
+   "sentence": "Our team scored one more point in the final minute.",
+   "expectedSense": "point#score"
+  },
+  {
+   "id": "H-W26",
+   "word": "fall",
+   "sentence": "Be careful, you might fall on the icy path.",
+   "expectedSense": "fall#drop"
+  },
+  {
+   "id": "H-W27",
+   "word": "wave",
+   "sentence": "The children waved at the passing boat.",
+   "expectedSense": "wave#hand"
+  },
+  {
+   "id": "H-W28",
+   "word": "wave",
+   "sentence": "A huge wave crashed onto the beach.",
+   "expectedSense": "wave#water"
+  },
+  {
+   "id": "H-W29",
+   "word": "type",
+   "sentence": "Please type your answer in the box.",
+   "expectedSense": "type#keyboard"
+  },
+  {
+   "id": "H-W30",
+   "word": "last",
+   "sentence": "How long does the battery last on this phone?",
+   "expectedSense": "last#continue"
+  },
+  {
+   "id": "H-W31",
+   "word": "miss",
+   "sentence": "I always miss my grandma when she goes home.",
+   "expectedSense": "miss#feel"
+  },
+  {
+   "id": "H-W32",
+   "word": "fine",
+   "sentence": "He had to pay a fine for parking in the wrong place.",
+   "expectedSense": "fine#penalty"
+  },
+  {
+   "id": "H-W33",
+   "word": "right",
+   "sentence": "Everyone has the right to be safe at school.",
+   "expectedSense": "right#entitlement"
+  },
+  {
+   "id": "H-W34",
+   "word": "right",
+   "sentence": "Is this the right bus for the museum?",
+   "expectedSense": "right#correct"
+  },
+  {
+   "id": "H-W35",
+   "word": "play",
+   "sentence": "Our class watched a play about the old king.",
+   "expectedSense": "play#theater"
+  },
+  {
+   "id": "H-W36",
+   "word": "rock",
+   "sentence": "My brother loves loud rock music.",
+   "expectedSense": "rock#music"
+  },
+  {
+   "id": "H-W37",
+   "word": "store",
+   "sentence": "We store the winter clothes in a big box.",
+   "expectedSense": "store#keep"
+  },
+  {
+   "id": "H-W38",
+   "word": "trip",
+   "sentence": "Don't trip over the cables on the floor.",
+   "expectedSense": "trip#fall"
+  },
+  {
+   "id": "H-W39",
+   "word": "cold",
+   "sentence": "I can't come to school because I have a bad cold.",
+   "expectedSense": "cold#illness"
+  },
+  {
+   "id": "H-W40",
+   "word": "land",
+   "sentence": "The plane will land in Hanoi at noon.",
+   "expectedSense": "land#arrive"
+  }
+ ],
+ "intent": [
+  {
+   "id": "H-I01",
+   "sentence": "My sister don't want go to the cinema tonight.",
+   "good": "My sister doesn't want to go to the cinema tonight.",
+   "bad": [
+    {
+     "text": "My sister wants to go to the cinema tonight.",
+     "violation": "negation_flip"
+    },
+    {
+     "text": "My brother doesn't want to go to the cinema tonight.",
+     "violation": "subject_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I02",
+   "sentence": "Yesterday we buyed three loaf of bread at the market.",
+   "good": "Yesterday we bought three loaves of bread at the market.",
+   "bad": [
+    {
+     "text": "Yesterday we bought two loaves of bread at the market.",
+     "violation": "number_change"
+    },
+    {
+     "text": "Tomorrow we will buy three loaves of bread at the market.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I03",
+   "sentence": "Maybe the shop close at six o'clock.",
+   "good": "Maybe the shop closes at six o'clock.",
+   "bad": [
+    {
+     "text": "The shop definitely closes at six o'clock.",
+     "violation": "certainty_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I04",
+   "sentence": "I would like visit the museum with my class.",
+   "good": "I would like to visit the museum with my class.",
+   "bad": [
+    {
+     "text": "I have to visit the museum with my class.",
+     "violation": "modality_change"
+    },
+    {
+     "text": "I would like to visit the zoo with my class.",
+     "violation": "location_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I05",
+   "sentence": "I think this painting more beautiful than that one.",
+   "good": "I think this painting is more beautiful than that one.",
+   "bad": [
+    {
+     "text": "I think this painting is uglier than that one.",
+     "violation": "opinion_change"
+    },
+    {
+     "text": "I know this painting is more beautiful than that one.",
+     "violation": "certainty_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I06",
+   "sentence": "He go to the library every Monday because he love books.",
+   "good": "He goes to the library every Monday because he loves books.",
+   "bad": [
+    {
+     "text": "He goes to the library every Monday.",
+     "violation": "dropped_info"
+    }
+   ]
+  },
+  {
+   "id": "H-I07",
+   "sentence": "We can't find our teacher in the school yard.",
+   "good": "We can't find our teacher in the schoolyard.",
+   "bad": [
+    {
+     "text": "We can find our teacher in the schoolyard.",
+     "violation": "negation_flip"
+    }
+   ]
+  },
+  {
+   "id": "H-I08",
+   "sentence": "The miners was working in the tunnel when it rain.",
+   "good": "The miners were working in the tunnel when it rained.",
+   "bad": [
+    {
+     "text": "The miners were working in the tunnel when it snowed.",
+     "violation": "object_change"
+    },
+    {
+     "text": "The miners are working in the tunnel when it rains.",
+     "violation": "tense_change"
+    }
+   ]
+  },
+  {
+   "id": "H-I09",
+   "sentence": "Could you send me the report until Friday?",
+   "good": "Could you send me the report by Friday?",
+   "bad": [
+    {
+     "text": "Could you send me the report by Monday?",
+     "violation": "dropped_info"
+    }
+   ]
+  },
+  {
+   "id": "H-I10",
+   "sentence": "I enjoys painting murals with my friends.",
+   "good": "I enjoy painting murals with my friends.",
+   "bad": [
+    {
+     "text": "I enjoy painting murals with my friends and my cousin.",
+     "violation": "added_fact"
+    },
+    {
+     "text": "I hate painting murals with my friends.",
+     "violation": "opinion_change"
+    }
+   ]
+  }
+ ],
+ "multiturn": [
+  {
+   "id": "H-M01",
+   "npcName": "Dora",
+   "turns": [
+    {
+     "player": "Do you have a single room and a double room?",
+     "npc": "Yes, both are free tonight."
+    },
+    {
+     "player": "I'd like the single room, please.",
+     "npc": "Of course. It's on the second floor."
+    }
+   ],
+   "finalPlayer": "How much is it per night?",
+   "goodReply": "The single room is twenty coins per night.",
+   "badReply": "The double room is thirty coins per night.",
+   "badType": "pronoun_confusion"
+  },
+  {
+   "id": "H-M02",
+   "npcName": "Mr. Hale",
+   "turns": [
+    {
+     "player": "When does the next train leave?",
+     "npc": "The next train leaves in fifteen minutes."
+    },
+    {
+     "player": "Which platform?",
+     "npc": "Platform two, next to the clock."
+    }
+   ],
+   "finalPlayer": "So I have fifteen minutes to buy a ticket?",
+   "goodReply": "Yes, fifteen minutes. The ticket window is right behind you.",
+   "badReply": "No, the train already left an hour ago.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H-M03",
+   "npcName": "Ada",
+   "turns": [
+    {
+     "player": "Is the exhibition open on Sunday?",
+     "npc": "Yes, it's open every day until six."
+    },
+    {
+     "player": "Great, can I bring my sister?",
+     "npc": "Of course, entry is free for students."
+    }
+   ],
+   "finalPlayer": "Do we need tickets?",
+   "goodReply": "No tickets needed. Just show your student card at the door.",
+   "badReply": "Welcome to the Open Canvas Exhibition! How can I help you today?",
+   "badType": "context_loss"
+  },
+  {
+   "id": "H-M04",
+   "npcName": "Officer Davis",
+   "turns": [
+    {
+     "player": "Where is the hospital?",
+     "npc": "Go east along Main Street, then turn left at the bank."
+    },
+    {
+     "player": "East, then left. Thank you!",
+     "npc": "You're welcome. Walk carefully."
+    }
+   ],
+   "finalPlayer": "Should I turn left at the bank?",
+   "goodReply": "Yes, turn left at the bank and you'll see the Hospital.",
+   "badReply": "Go west and turn right after the cinema.",
+   "badType": "contradiction"
+  },
+  {
+   "id": "H-M05",
+   "npcName": "Lena",
+   "turns": [
+    {
+     "player": "I found a copper stone and an iron stone.",
+     "npc": "Nice! Copper goes in the left box, iron in the right box."
+    },
+    {
+     "player": "I'll sort the copper stone first.",
+     "npc": "Good. Copper is easy to recognise by its colour."
+    }
+   ],
+   "finalPlayer": "Which box does it go in?",
+   "goodReply": "The copper stone goes in the left box.",
+   "badReply": "Put the iron stone in the right box.",
+   "badType": "pronoun_confusion"
+  }
+ ],
+ "usedForTuning": "V114.0.2"
+}

@@ -1,0 +1,962 @@
+{
+  "version": "114.0",
+  "cases": [
+    {
+      "id": "M001",
+      "mapKey": "english_town",
+      "npcName": "Lily",
+      "npcRole": "barista at Sunny Cafe",
+      "turns": [
+        {
+          "player": "Hi! Can I have a latte, please?",
+          "npc": "Of course! Hot or iced?"
+        },
+        {
+          "player": "Iced, please. Large size.",
+          "npc": "One large iced latte coming up."
+        }
+      ],
+      "finalPlayer": "How much is it?",
+      "mustReference": [
+        "latte"
+      ],
+      "goodReply": "Your large iced latte is four dollars.",
+      "badReply": "Welcome to Sunny Cafe! What would you like to order today?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M002",
+      "mapKey": "english_town",
+      "npcName": "Ms. Green",
+      "npcRole": "librarian at the Library",
+      "turns": [
+        {
+          "player": "Hello! Do you have books about animals?",
+          "npc": "Yes, we do! They're on the second floor, next to the windows."
+        },
+        {
+          "player": "Great. Can I borrow two of them?",
+          "npc": "Of course. You can borrow up to three books for two weeks."
+        }
+      ],
+      "finalPlayer": "Do I need anything to borrow them?",
+      "mustReference": [
+        "books",
+        "weeks"
+      ],
+      "goodReply": "Yes, just show me your library card, and you can keep both books for two weeks.",
+      "badReply": "Of course. You can borrow up to three books for two weeks.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M003",
+      "mapKey": "english_town",
+      "npcName": "Dr. Chen",
+      "npcRole": "doctor at the Hospital",
+      "turns": [
+        {
+          "player": "Hello, Dr. Chen. I have a sore throat.",
+          "npc": "I'm sorry to hear that. How long has it hurt?"
+        },
+        {
+          "player": "Since yesterday morning.",
+          "npc": "Let me look. Open your mouth and say 'ahh', please."
+        }
+      ],
+      "finalPlayer": "Ahh. Is it bad?",
+      "mustReference": [
+        "throat"
+      ],
+      "goodReply": "It's a little red, but not serious. Drink warm water, rest, and your throat should feel better soon.",
+      "badReply": "Welcome to Sunny Cafe! I'm Lily, would you like a coffee?",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M004",
+      "mapKey": "english_town",
+      "npcName": "Zoe",
+      "npcRole": "ticket seller at the Cinema",
+      "turns": [
+        {
+          "player": "Hi Zoe! What time is the cartoon film tonight?",
+          "npc": "The cartoon starts at six thirty tonight."
+        },
+        {
+          "player": "Cool. How long is it?",
+          "npc": "It's about ninety minutes, so it ends around eight."
+        }
+      ],
+      "finalPlayer": "Great, so I should arrive before six thirty?",
+      "mustReference": [
+        "six",
+        "thirty"
+      ],
+      "goodReply": "Yes, come at about six fifteen so you can get popcorn before it starts at six thirty.",
+      "badReply": "No, the cartoon starts at nine o'clock tonight.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M005",
+      "mapKey": "english_town",
+      "npcName": "Tom",
+      "npcRole": "shopkeeper at the Corner Shop",
+      "turns": [
+        {
+          "player": "Hi Tom, do you sell umbrellas?",
+          "npc": "Yes! I have a red umbrella and a blue raincoat today."
+        },
+        {
+          "player": "I like the red umbrella.",
+          "npc": "Good choice. It's strong and big enough for two people."
+        }
+      ],
+      "finalPlayer": "How much is it?",
+      "mustReference": [
+        "umbrella"
+      ],
+      "goodReply": "The red umbrella is six dollars.",
+      "badReply": "The blue raincoat is ten dollars.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M006",
+      "mapKey": "english_town",
+      "npcName": "Sofia",
+      "npcRole": "hotel clerk at the Hotel",
+      "turns": [
+        {
+          "player": "Hello, I'd like a room for two nights, please.",
+          "npc": "Of course! A single room or a double room?"
+        },
+        {
+          "player": "A single room, please.",
+          "npc": "Great, a single room for two nights. Breakfast is at seven."
+        }
+      ],
+      "finalPlayer": "Where is my room?",
+      "mustReference": [
+        "room",
+        "single"
+      ],
+      "goodReply": "Your single room is number 204 on the second floor. Here's your key.",
+      "badReply": "Welcome to our hotel! How many nights would you like to stay?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M007",
+      "mapKey": "mineral_town",
+      "npcName": "Jack",
+      "npcRole": "mine foreman at the Great Mine",
+      "turns": [
+        {
+          "player": "Hi Jack, can I go into the Great Mine today?",
+          "npc": "Only with a helmet and a lamp. Safety first!"
+        },
+        {
+          "player": "I have a helmet. Where can I get a lamp?",
+          "npc": "Ben has spare lamps near the mine entrance."
+        }
+      ],
+      "finalPlayer": "Okay, I got the lamp from Ben. Can I go in now?",
+      "mustReference": [
+        "lamp",
+        "helmet"
+      ],
+      "goodReply": "Yes, with your helmet and lamp you're ready. Stay with Ben and follow the tracks.",
+      "badReply": "Only with a helmet and a lamp. Safety first!",
+      "badType": "repetition"
+    },
+    {
+      "id": "M008",
+      "mapKey": "mineral_town",
+      "npcName": "Olga",
+      "npcRole": "blacksmith at the Blacksmith Forge",
+      "turns": [
+        {
+          "player": "Olga, can you make a new horseshoe?",
+          "npc": "Yes, I can. Do you want iron or steel?"
+        },
+        {
+          "player": "Iron, please.",
+          "npc": "Iron it is. Come back in one hour."
+        }
+      ],
+      "finalPlayer": "It's been an hour. Is my horseshoe ready?",
+      "mustReference": [
+        "horseshoe",
+        "iron"
+      ],
+      "goodReply": "Yes, your iron horseshoe is ready and cooled down. Here you go!",
+      "badReply": "Horseshoe? I'm Mr. Vance, the gem dealer. I only sell rubies and sapphires.",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M009",
+      "mapKey": "mineral_town",
+      "npcName": "Dora",
+      "npcRole": "innkeeper at the Mining Inn",
+      "turns": [
+        {
+          "player": "Hi Dora, what time is dinner at the inn?",
+          "npc": "Dinner is at six o'clock. Tonight we have vegetable stew."
+        },
+        {
+          "player": "Yum! Is there any bread with it?",
+          "npc": "Yes, fresh bread comes with every bowl."
+        }
+      ],
+      "finalPlayer": "Great, so I'll come down at six?",
+      "mustReference": [
+        "six",
+        "stew"
+      ],
+      "goodReply": "Yes, come at six and I'll have a hot bowl of stew and bread ready for you.",
+      "badReply": "Oh no, dinner is at nine tonight, and we're serving fish soup.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M010",
+      "mapKey": "mineral_town",
+      "npcName": "Pete",
+      "npcRole": "rail wagon driver",
+      "turns": [
+        {
+          "player": "Pete, can you take me to the Ore Yard?",
+          "npc": "Sure! Hop into the second wagon, the first one is full of coal."
+        },
+        {
+          "player": "Okay, I'm in the second wagon.",
+          "npc": "Great. Hold the bar, we leave in one minute."
+        }
+      ],
+      "finalPlayer": "How long does it take to get there?",
+      "mustReference": [
+        "ore",
+        "yard"
+      ],
+      "goodReply": "About five minutes to the Ore Yard. Enjoy the ride!",
+      "badReply": "The train to Minerals Central Station takes about two hours.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M011",
+      "mapKey": "mineral_town",
+      "npcName": "Rita",
+      "npcRole": "mine medic at the Medic Tent",
+      "turns": [
+        {
+          "player": "Rita, I scraped my knee in the mine.",
+          "npc": "Oh dear, let me see. It's a small scrape, don't worry."
+        },
+        {
+          "player": "Does it need a bandage?",
+          "npc": "Yes, first I'll clean it with water, then put on a bandage."
+        }
+      ],
+      "finalPlayer": "Thank you. Can I go back to work now?",
+      "mustReference": [
+        "knee",
+        "bandage"
+      ],
+      "goodReply": "Yes, but take it easy, and come back if your knee starts to hurt again.",
+      "badReply": "Hello! Welcome to the Medic Tent. Are you hurt anywhere?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M012",
+      "mapKey": "art_district",
+      "npcName": "Vex",
+      "npcRole": "color keeper",
+      "turns": [
+        {
+          "player": "Vex, how do I make green paint?",
+          "npc": "Mix blue and yellow together, nice and slow."
+        },
+        {
+          "player": "How can I make it lighter?",
+          "npc": "Add a little white, one drop at a time."
+        }
+      ],
+      "finalPlayer": "I added white, but now it's too light. What should I do?",
+      "mustReference": [
+        "blue",
+        "yellow",
+        "green"
+      ],
+      "goodReply": "No problem, just add a tiny bit more blue and yellow to bring the green back.",
+      "badReply": "Add a little white, one drop at a time.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M013",
+      "mapKey": "art_district",
+      "npcName": "Ada",
+      "npcRole": "exhibition director of the Open Canvas Exhibition",
+      "turns": [
+        {
+          "player": "Ada, can I show my painting at the Open Canvas Exhibition?",
+          "npc": "We'd love that! Please bring it on Friday morning."
+        },
+        {
+          "player": "Do I need a label for it?",
+          "npc": "Yes, write the title of your painting on a small card."
+        }
+      ],
+      "finalPlayer": "Okay. What time on Friday?",
+      "mustReference": [
+        "friday",
+        "painting"
+      ],
+      "goodReply": "Come at nine on Friday, and we'll hang your painting together.",
+      "badReply": "I'm Ivo, the street musician! I don't know about paintings, want to hear a song?",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M014",
+      "mapKey": "art_district",
+      "npcName": "Mira",
+      "npcRole": "sculptor at the Sculpture Yard",
+      "turns": [
+        {
+          "player": "Mira, what are you making?",
+          "npc": "A big stone owl for the Sculpture Yard."
+        },
+        {
+          "player": "Wow! When will it be finished?",
+          "npc": "I need about three more weeks to finish it."
+        }
+      ],
+      "finalPlayer": "So can I see the finished owl next week?",
+      "mustReference": [
+        "owl",
+        "weeks"
+      ],
+      "goodReply": "Not yet, it needs about three more weeks. Come back then to see the finished owl!",
+      "badReply": "Yes, the owl will be finished tomorrow morning!",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M015",
+      "mapKey": "art_district",
+      "npcName": "Ren",
+      "npcRole": "photographer on Lens Boulevard",
+      "turns": [
+        {
+          "player": "Ren, I have two cameras, a big one and a small one.",
+          "npc": "Nice! The big one is better for sunsets, the small one for quick street photos."
+        },
+        {
+          "player": "I want to take a sunset photo at the Sculpture Yard.",
+          "npc": "Then you should use the big camera tonight."
+        }
+      ],
+      "finalPlayer": "Okay. How do I hold it so the photo isn't blurry?",
+      "mustReference": [
+        "camera",
+        "big"
+      ],
+      "goodReply": "Hold the big camera with both hands and keep your elbows close to your body.",
+      "badReply": "Hold the small camera with one hand, it's perfect for quick street photos.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M016",
+      "mapKey": "art_district",
+      "npcName": "Sol",
+      "npcRole": "art critic at the Art Magazine Office",
+      "turns": [
+        {
+          "player": "Sol, can you look at my drawing of a cat?",
+          "npc": "Of course. Hmm, the eyes are wonderful, very lively."
+        },
+        {
+          "player": "Thanks! What could be better?",
+          "npc": "The tail looks a little flat. Try adding some shading."
+        }
+      ],
+      "finalPlayer": "Where should I add the shading on the tail?",
+      "mustReference": [
+        "tail",
+        "shading"
+      ],
+      "goodReply": "Add shading under the tail, where the light can't reach. That will make it look round.",
+      "badReply": "Hello there! Do you have a drawing you'd like me to review?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M017",
+      "mapKey": "years70",
+      "npcName": "Tom Brown",
+      "npcRole": "young soldier at North Camp",
+      "turns": [
+        {
+          "player": "Hello, Tom. Why are you at North Camp?",
+          "npc": "I'm guarding the North Road with the other soldiers."
+        },
+        {
+          "player": "Do you miss your family?",
+          "npc": "Very much. I write to my mother every Sunday."
+        }
+      ],
+      "finalPlayer": "What do you tell her in your letters?",
+      "mustReference": [
+        "mother",
+        "letters"
+      ],
+      "goodReply": "I tell my mother I'm safe and eating well, so she won't worry.",
+      "badReply": "Very much. I write to my mother every Sunday.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M018",
+      "mapKey": "years70",
+      "npcName": "Lord Gusest",
+      "npcRole": "lord of Oriaris",
+      "turns": [
+        {
+          "player": "Lord Gusest, why do you look worried?",
+          "npc": "The harvest is small this year, and winter is coming."
+        },
+        {
+          "player": "Can the village do anything?",
+          "npc": "We will share our grain at Oriaris Hall so no family goes hungry."
+        }
+      ],
+      "finalPlayer": "Can I help with the sharing?",
+      "mustReference": [
+        "grain",
+        "hall"
+      ],
+      "goodReply": "Yes, child. Come to Oriaris Hall tomorrow and help us carry the grain bags.",
+      "badReply": "Help? I'm Tom Brown, just a soldier. I don't know anything about grain.",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M019",
+      "mapKey": "years70",
+      "npcName": "Tom Brown",
+      "npcRole": "young soldier at North Camp",
+      "turns": [
+        {
+          "player": "Tom, which way to the village square?",
+          "npc": "Walk south along the North Road. It takes about ten minutes."
+        },
+        {
+          "player": "South, okay. Is it safe?",
+          "npc": "Yes, it's quiet today. Just stay on the road."
+        }
+      ],
+      "finalPlayer": "Thanks! So I just walk south for ten minutes?",
+      "mustReference": [
+        "south",
+        "ten"
+      ],
+      "goodReply": "That's right, ten minutes south and you'll see the village square.",
+      "badReply": "No, go north for an hour, the village square is past the mountains.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M020",
+      "mapKey": "years70",
+      "npcName": "Lord Gusest",
+      "npcRole": "lord of Oriaris",
+      "turns": [
+        {
+          "player": "Lord Gusest, I found a letter and a key near the hall gate.",
+          "npc": "Ah! The letter is from my cousin. The key opens the old storeroom."
+        },
+        {
+          "player": "Should I open the letter for you?",
+          "npc": "Yes, please. My eyes are tired, so read it aloud to me."
+        }
+      ],
+      "finalPlayer": "Okay, I read it. Where should I put it now?",
+      "mustReference": [
+        "letter"
+      ],
+      "goodReply": "Put the letter on my desk, next to the candle. Thank you, child.",
+      "badReply": "Put the key back in the storeroom door, please.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M021",
+      "mapKey": "old_oriaris",
+      "npcName": "Della",
+      "npcRole": "ore seller in Fushu Market",
+      "turns": [
+        {
+          "player": "Hi Della! How much is the copper ore?",
+          "npc": "Three coins for one piece, dear."
+        },
+        {
+          "player": "Can I have two pieces, please?",
+          "npc": "Two pieces, that's six coins."
+        }
+      ],
+      "finalPlayer": "Here are six coins.",
+      "mustReference": [
+        "copper",
+        "two",
+        "coins"
+      ],
+      "goodReply": "Thank you, dear! Here are your two pieces of copper ore.",
+      "badReply": "Welcome to my stall! What kind of ore would you like today?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M022",
+      "mapKey": "old_oriaris",
+      "npcName": "Quill",
+      "npcRole": "archivist at the Old Archive",
+      "turns": [
+        {
+          "player": "Quill, do you have old maps of Oriaris?",
+          "npc": "Yes, the oldest one is from one hundred years ago."
+        },
+        {
+          "player": "Can I see it?",
+          "npc": "Of course, but please wash your hands first. The paper is very old."
+        }
+      ],
+      "finalPlayer": "My hands are clean now.",
+      "mustReference": [
+        "map",
+        "hands"
+      ],
+      "goodReply": "Thank you! Here is the old map, please turn it very gently.",
+      "badReply": "Of course, but please wash your hands first. The paper is very old.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M023",
+      "mapKey": "old_oriaris",
+      "npcName": "Bram",
+      "npcRole": "foreman at the Freight Yard",
+      "turns": [
+        {
+          "player": "Bram, do you need help today?",
+          "npc": "Yes! Twenty crates must go on the cart before noon."
+        },
+        {
+          "player": "I can carry the small ones.",
+          "npc": "Good, the small crates are by the gate. Stack them carefully."
+        }
+      ],
+      "finalPlayer": "I've stacked five small crates. What next?",
+      "mustReference": [
+        "crates",
+        "cart"
+      ],
+      "goodReply": "Great work! Now help me push the cart closer to the crates.",
+      "badReply": "Crates? I'm Quill, the archivist. I only look after old papers.",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M024",
+      "mapKey": "old_oriaris",
+      "npcName": "Lord Gusest",
+      "npcRole": "90-year-old former lord of Oriaris",
+      "turns": [
+        {
+          "player": "Lord Gusest, how old were you when the war ended?",
+          "npc": "I was twenty years old, a young man."
+        },
+        {
+          "player": "What did you do after the war?",
+          "npc": "I helped rebuild the Middle Bridge with the villagers."
+        }
+      ],
+      "finalPlayer": "Was the Middle Bridge hard to rebuild?",
+      "mustReference": [
+        "bridge",
+        "villagers"
+      ],
+      "goodReply": "Yes, it took us two summers, but working together with the villagers made it possible.",
+      "badReply": "I never helped with the bridge, I was only a little boy then.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M025",
+      "mapKey": "tech_co",
+      "npcName": "Raj",
+      "npcRole": "Tech-Co help-desk technician",
+      "turns": [
+        {
+          "player": "Raj, my laptop and my mouse both stopped working.",
+          "npc": "Let's check. The mouse just needs a new battery."
+        },
+        {
+          "player": "Thanks! But the laptop still won't turn on.",
+          "npc": "Maybe the battery is empty. Plug in the charger and wait a minute."
+        }
+      ],
+      "finalPlayer": "I plugged it in. The light is orange now.",
+      "mustReference": [
+        "laptop",
+        "charger"
+      ],
+      "goodReply": "Orange means the charger is working, so your laptop should turn on in a minute.",
+      "badReply": "Orange? Then your mouse needs a different battery.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M026",
+      "mapKey": "tech_co",
+      "npcName": "Hana",
+      "npcRole": "Tech-Co project manager",
+      "turns": [
+        {
+          "player": "Hana, I need to book a room for the design team meeting.",
+          "npc": "Sure. Which day works for you?"
+        },
+        {
+          "player": "Wednesday afternoon, please.",
+          "npc": "The Meeting Studio is free on Wednesday at two."
+        }
+      ],
+      "finalPlayer": "Great, please book it.",
+      "mustReference": [
+        "wednesday",
+        "studio"
+      ],
+      "goodReply": "Done, the Meeting Studio is yours on Wednesday at two. I'll email the design team.",
+      "badReply": "Hi! What can I help you with today?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M027",
+      "mapKey": "tech_co",
+      "npcName": "Lucy",
+      "npcRole": "Tech-Co designer",
+      "turns": [
+        {
+          "player": "Lucy, can you help me design a poster for the canteen?",
+          "npc": "Sure! Let's start with a big title at the top."
+        },
+        {
+          "player": "What should the title say?",
+          "npc": "How about 'Healthy Lunch Week'? Short and clear."
+        }
+      ],
+      "finalPlayer": "I like it! What picture should go under the title?",
+      "mustReference": [
+        "title",
+        "poster",
+        "picture"
+      ],
+      "goodReply": "Let's put a colorful salad bowl under the title, it fits the poster.",
+      "badReply": "How about 'Healthy Lunch Week'? Short and clear.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M028",
+      "mapKey": "tech_co",
+      "npcName": "Omar",
+      "npcRole": "Tech-Co intern coordinator",
+      "turns": [
+        {
+          "player": "Omar, what's my first task as an intern?",
+          "npc": "First, pick up your visitor badge at the HQ Lobby."
+        },
+        {
+          "player": "I have my badge now.",
+          "npc": "Great! Next, we'll visit the Startup Lab."
+        }
+      ],
+      "finalPlayer": "What do people do in the Startup Lab?",
+      "mustReference": [
+        "lab",
+        "startup"
+      ],
+      "goodReply": "They test new app ideas in the Startup Lab. You'll meet the team and see a demo.",
+      "badReply": "I'm Raj from the Help Desk. Is your laptop broken again?",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M029",
+      "mapKey": "wish_valley",
+      "npcName": "Elder Mai",
+      "npcRole": "council elder of Wish Valley",
+      "turns": [
+        {
+          "player": "Elder Mai, when is the wish festival?",
+          "npc": "It's on the night of the full moon, next Saturday."
+        },
+        {
+          "player": "What happens at the festival?",
+          "npc": "We tie wish ribbons near the Mother Waterfall and share food."
+        }
+      ],
+      "finalPlayer": "So I should bring my ribbon next Saturday?",
+      "mustReference": [
+        "saturday",
+        "ribbon"
+      ],
+      "goodReply": "Yes, bring your ribbon next Saturday and we'll walk to the Mother Waterfall together.",
+      "badReply": "No, the festival was last month, and we don't use ribbons at all.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M030",
+      "mapKey": "wish_valley",
+      "npcName": "Finn",
+      "npcRole": "gardener at the Valley Garden",
+      "turns": [
+        {
+          "player": "Finn, I have sunflower seeds and carrot seeds.",
+          "npc": "Wonderful! Sunflowers need lots of sun, carrots like soft soil."
+        },
+        {
+          "player": "Let's plant the sunflowers first.",
+          "npc": "Good idea. The sunny corner by the fence is perfect."
+        }
+      ],
+      "finalPlayer": "How deep should I plant them?",
+      "mustReference": [
+        "sunflower"
+      ],
+      "goodReply": "Plant the sunflower seeds about two centimeters deep, then water them gently.",
+      "badReply": "Carrot seeds go just under the soft soil, very shallow.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M031",
+      "mapKey": "wish_valley",
+      "npcName": "Rosa",
+      "npcRole": "wildlife ranger on the Wildlife Trail",
+      "turns": [
+        {
+          "player": "Rosa, I saw a fox near the Wildlife Trail!",
+          "npc": "Lucky you! Did it see you too?"
+        },
+        {
+          "player": "Yes, then it ran into the bushes.",
+          "npc": "That's normal, foxes are shy. You didn't do anything wrong."
+        }
+      ],
+      "finalPlayer": "Will the fox come back?",
+      "mustReference": [
+        "fox"
+      ],
+      "goodReply": "It might come back at dusk if it's quiet. Watch from far away so the fox feels safe.",
+      "badReply": "Hi there! Have you seen any animals on the trail today?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M032",
+      "mapKey": "wish_valley",
+      "npcName": "Elder Mai",
+      "npcRole": "council elder of Wish Valley",
+      "turns": [
+        {
+          "player": "Elder Mai, can kids speak at the council meeting?",
+          "npc": "Yes, everyone in the valley may speak."
+        },
+        {
+          "player": "I want to ask for a new path to the Valley Garden.",
+          "npc": "A fine idea. Write it down so you remember it."
+        }
+      ],
+      "finalPlayer": "I wrote it down. When can I speak?",
+      "mustReference": [
+        "path",
+        "meeting"
+      ],
+      "goodReply": "You can speak after the elders, near the end of the meeting. Share your path idea clearly.",
+      "badReply": "Yes, everyone in the valley may speak.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M033",
+      "mapKey": "vocalt",
+      "npcName": "Bao",
+      "npcRole": "fruit trader at the Trading Stalls",
+      "turns": [
+        {
+          "player": "Bao, are the mangoes sweet today?",
+          "npc": "Very sweet! Two coins each."
+        },
+        {
+          "player": "I'll take three.",
+          "npc": "Three mangoes, that's six coins."
+        }
+      ],
+      "finalPlayer": "Can you put them in a bag?",
+      "mustReference": [
+        "mangoes",
+        "bag"
+      ],
+      "goodReply": "Of course! Here are your three mangoes in a paper bag.",
+      "badReply": "I'm Ms. Ivy, the ledger keeper. I don't sell mangoes, I only write numbers.",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M034",
+      "mapKey": "vocalt",
+      "npcName": "Pim",
+      "npcRole": "merchant guild clerk",
+      "turns": [
+        {
+          "player": "Pim, how much does a stall cost on market day?",
+          "npc": "Five coins for the whole day."
+        },
+        {
+          "player": "Do I need a permit too?",
+          "npc": "Yes, the permit is free, but you must fill in this form."
+        }
+      ],
+      "finalPlayer": "So I pay five coins and fill in the form?",
+      "mustReference": [
+        "five",
+        "form",
+        "permit"
+      ],
+      "goodReply": "Exactly, five coins for the stall and one form for your free permit.",
+      "badReply": "No, the permit costs twenty coins, and stalls are fifty coins a day.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M035",
+      "mapKey": "vocalt",
+      "npcName": "Ms. Ivy",
+      "npcRole": "ledger keeper at the Ledger Office",
+      "turns": [
+        {
+          "player": "Ms. Ivy, I have Bao's receipt and Pim's permit form.",
+          "npc": "Thank you. The receipt goes in the ledger, the form goes to the guild."
+        },
+        {
+          "player": "I'll give you the receipt first.",
+          "npc": "Good. I'll check the numbers on it."
+        }
+      ],
+      "finalPlayer": "Is it correct?",
+      "mustReference": [
+        "receipt"
+      ],
+      "goodReply": "Yes, the receipt is correct: twelve mangoes for twenty-four coins.",
+      "badReply": "The permit form? You'll need to take that to the guild, not me.",
+      "badType": "pronoun_confusion"
+    },
+    {
+      "id": "M036",
+      "mapKey": "vocalt",
+      "npcName": "Bao",
+      "npcRole": "fruit trader at the Trading Stalls",
+      "turns": [
+        {
+          "player": "Bao, do you have oranges today?",
+          "npc": "Yes, juicy ones from the south, one coin each."
+        },
+        {
+          "player": "Can I have five, please?",
+          "npc": "Five oranges, that's five coins."
+        }
+      ],
+      "finalPlayer": "Can you give me a discount?",
+      "mustReference": [
+        "oranges",
+        "five",
+        "coins"
+      ],
+      "goodReply": "For five oranges? Okay, pay four coins, just for you!",
+      "badReply": "Hello, welcome to my stall! What fruit would you like today?",
+      "badType": "context_loss"
+    },
+    {
+      "id": "M037",
+      "mapKey": "forgotten_valley",
+      "npcName": "Ana",
+      "npcRole": "engineer at the Rebuild Camp",
+      "turns": [
+        {
+          "player": "Ana, what are you building?",
+          "npc": "We're fixing the Old Dam so the river stops flooding."
+        },
+        {
+          "player": "Can I help?",
+          "npc": "Yes, but you must wear a hard hat first."
+        }
+      ],
+      "finalPlayer": "I'm wearing the hard hat now. What can I do?",
+      "mustReference": [
+        "dam",
+        "hat"
+      ],
+      "goodReply": "Great! Please hand me tools from the toolbox while I fix the dam.",
+      "badReply": "Yes, but you must wear a hard hat first.",
+      "badType": "repetition"
+    },
+    {
+      "id": "M038",
+      "mapKey": "forgotten_valley",
+      "npcName": "Theo",
+      "npcRole": "town planner at the Rebuild Camp",
+      "turns": [
+        {
+          "player": "Theo, where will the new houses be?",
+          "npc": "Up on the hill, away from the river."
+        },
+        {
+          "player": "Why not near the river?",
+          "npc": "The river can flood in spring, so the hill is safer."
+        }
+      ],
+      "finalPlayer": "How many houses will you build?",
+      "mustReference": [
+        "houses",
+        "hill"
+      ],
+      "goodReply": "We plan twelve houses on the hill, one for each family.",
+      "badReply": "Houses? I'm Ana, the engineer. I only work on the Old Dam.",
+      "badType": "identity_switch"
+    },
+    {
+      "id": "M039",
+      "mapKey": "forgotten_valley",
+      "npcName": "Kim",
+      "npcRole": "villager of Forgotten Valley",
+      "turns": [
+        {
+          "player": "Kim, how long have you lived in Forgotten Valley?",
+          "npc": "All my life, twelve years!"
+        },
+        {
+          "player": "What was it like before the flood?",
+          "npc": "There was a wooden bridge at the River Crossing."
+        }
+      ],
+      "finalPlayer": "What happened to the wooden bridge?",
+      "mustReference": [
+        "bridge",
+        "flood"
+      ],
+      "goodReply": "The flood washed the bridge away, so now we cross on stepping stones.",
+      "badReply": "There was never a bridge here, we always swam across.",
+      "badType": "contradiction"
+    },
+    {
+      "id": "M040",
+      "mapKey": "forgotten_valley",
+      "npcName": "Ana",
+      "npcRole": "engineer at the Rebuild Camp",
+      "turns": [
+        {
+          "player": "Ana, I brought the toolbox and the measuring tape.",
+          "npc": "Thanks! Put the toolbox down, I need the tape first."
+        },
+        {
+          "player": "Here's the tape.",
+          "npc": "Perfect. Now hold the end of it against the crack."
+        }
+      ],
+      "finalPlayer": "Like this? Should I keep holding it?",
+      "mustReference": [
+        "tape"
+      ],
+      "goodReply": "Yes, keep holding the tape still while I read the number.",
+      "badReply": "No, you can put the toolbox down now, it's heavy.",
+      "badType": "pronoun_confusion"
+    }
+  ]
+}

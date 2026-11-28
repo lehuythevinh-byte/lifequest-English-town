@@ -1,0 +1,671 @@
+{
+  "version": "114.0",
+  "maps": {
+    "english_town": {
+      "name": "English Town",
+      "nameVi": "Thị trấn Tiếng Anh",
+      "areaPattern": "english[ _-]?town|^english-town$",
+      "communicative": [
+        "Greet people and introduce yourself politely",
+        "Ask for and give directions around town",
+        "Talk about daily routines and habits",
+        "Order food and drinks politely",
+        "Make simple appointments and requests",
+        "Ask for information in public places"
+      ],
+      "communicativeVi": [
+        "Chào hỏi và giới thiệu bản thân một cách lịch sự",
+        "Hỏi đường và chỉ đường trong thị trấn",
+        "Nói về thói quen và hoạt động hằng ngày",
+        "Gọi đồ ăn, đồ uống một cách lịch sự",
+        "Đặt lịch hẹn và đưa ra yêu cầu đơn giản",
+        "Hỏi thông tin ở nơi công cộng"
+      ],
+      "grammarFocus": [
+        {
+          "key": "present_simple",
+          "label": "Present Simple",
+          "labelVi": "Thì hiện tại đơn",
+          "example": "She works at the bank every day."
+        },
+        {
+          "key": "imperative_directions",
+          "label": "Imperatives for directions",
+          "labelVi": "Câu mệnh lệnh khi chỉ đường",
+          "example": "Go straight and turn left at the Post Office."
+        },
+        {
+          "key": "there_is_are",
+          "label": "There is / There are",
+          "labelVi": "Cấu trúc There is / There are",
+          "example": "There is a cinema next to the hotel."
+        },
+        {
+          "key": "polite_modal",
+          "label": "Polite requests (Can / Could I...?)",
+          "labelVi": "Lời yêu cầu lịch sự (Can / Could I...?)",
+          "example": "Could I have a glass of orange juice, please?"
+        }
+      ],
+      "vocabulary": [
+        "hello",
+        "good morning",
+        "nice to meet you",
+        "excuse me",
+        "turn left",
+        "turn right",
+        "go straight",
+        "next to",
+        "opposite",
+        "between",
+        "on the corner",
+        "every day",
+        "usually",
+        "always",
+        "get up",
+        "have breakfast",
+        "go to school",
+        "appointment",
+        "post office",
+        "station"
+      ],
+      "modelSentences": [
+        "Good morning! My name is An, and I live near the park.",
+        "Excuse me, how do I get to the Library?",
+        "Go straight and turn left at the Bank. The Library is next to the Post Office.",
+        "I usually get up at six and walk to school.",
+        "Could I have a hot chocolate, please?"
+      ]
+    },
+    "mineral_town": {
+      "name": "Minerals Town",
+      "nameVi": "Thị trấn Khoáng sản",
+      "areaPattern": "mineral|mining",
+      "communicative": [
+        "Ask about prices and quantities",
+        "Buy and sell goods politely",
+        "Use countable and uncountable nouns correctly",
+        "Order food at an inn",
+        "Report problems and needs at work",
+        "Check numbers and prices to avoid misunderstandings"
+      ],
+      "communicativeVi": [
+        "Hỏi về giá cả và số lượng",
+        "Mua và bán hàng một cách lịch sự",
+        "Dùng đúng danh từ đếm được và không đếm được",
+        "Gọi món ở quán trọ",
+        "Báo cáo vấn đề và nhu cầu trong công việc",
+        "Kiểm tra lại con số và giá cả để tránh hiểu lầm"
+      ],
+      "grammarFocus": [
+        {
+          "key": "countable_uncountable",
+          "label": "Countable & uncountable nouns (how much / how many, some / any, a piece of)",
+          "labelVi": "Danh từ đếm được và không đếm được (how much / how many, some / any, a piece of)",
+          "example": "How much coal is there? How many baskets do we need?"
+        },
+        {
+          "key": "there_is_are",
+          "label": "There is / There are",
+          "labelVi": "Cấu trúc There is / There are",
+          "example": "There are six baskets of iron ore in the yard."
+        },
+        {
+          "key": "polite_modal",
+          "label": "Polite requests (Could you...? I'd like...)",
+          "labelVi": "Lời yêu cầu lịch sự (Could you...? I'd like...)",
+          "example": "Could you bring some timber, please?"
+        }
+      ],
+      "vocabulary": [
+        "ore",
+        "coal",
+        "iron",
+        "copper",
+        "gem",
+        "pickaxe",
+        "shovel",
+        "helmet",
+        "lamp",
+        "timber",
+        "basket",
+        "cart",
+        "coin",
+        "price",
+        "how much",
+        "how many",
+        "some",
+        "any",
+        "a piece of",
+        "a bag of"
+      ],
+      "modelSentences": [
+        "How much is this pickaxe?",
+        "How many baskets of iron ore are there?",
+        "I'd like a bowl of soup and a piece of bread, please.",
+        "Is there any coal left in the cart?",
+        "Sorry, did you say fifteen or fifty coins?"
+      ]
+    },
+    "years70": {
+      "name": "70 Years Ago",
+      "nameVi": "70 Năm Trước",
+      "areaPattern": "70[ _-]?years|years[ _-]?70|seventy|^past",
+      "communicative": [
+        "Tell stories about past events in order",
+        "Describe what people were doing at a moment in the past",
+        "Talk about daily life and memories from the past",
+        "Explain your actions to clear up a misunderstanding",
+        "Give a short spoken report about an event",
+        "Write a simple letter about past experiences"
+      ],
+      "communicativeVi": [
+        "Kể chuyện về các sự kiện trong quá khứ theo trình tự",
+        "Miêu tả điều mọi người đang làm tại một thời điểm trong quá khứ",
+        "Nói về cuộc sống thường ngày và kỷ niệm ngày xưa",
+        "Giải thích hành động của mình để làm rõ hiểu lầm",
+        "Trình bày một bài báo cáo ngắn về một sự kiện",
+        "Viết một lá thư đơn giản kể về những trải nghiệm đã qua"
+      ],
+      "grammarFocus": [
+        {
+          "key": "past_simple",
+          "label": "Past Simple",
+          "labelVi": "Thì quá khứ đơn",
+          "example": "We carried bread to North Camp yesterday."
+        },
+        {
+          "key": "past_continuous",
+          "label": "Past Continuous",
+          "labelVi": "Thì quá khứ tiếp diễn",
+          "example": "The soldiers were repairing the fence all morning."
+        },
+        {
+          "key": "while_when",
+          "label": "While / When",
+          "labelVi": "Liên từ While / When",
+          "example": "While I was walking home, I saw a lantern."
+        },
+        {
+          "key": "there_is_are",
+          "label": "There was / There were",
+          "labelVi": "Cấu trúc There was / There were",
+          "example": "There was a small market in the village square."
+        }
+      ],
+      "vocabulary": [
+        "village",
+        "camp",
+        "soldier",
+        "keep watch",
+        "lantern",
+        "harvest",
+        "festival",
+        "bread",
+        "blanket",
+        "letter",
+        "memory",
+        "brave",
+        "courage",
+        "yesterday",
+        "last night",
+        "ago",
+        "while",
+        "when",
+        "first",
+        "finally"
+      ],
+      "modelSentences": [
+        "I came from a small town and arrived this morning.",
+        "There was a small market in the square.",
+        "I was looking for a lost goat when I saw your lantern.",
+        "While the soldiers were repairing the fence, the cooks were making soup.",
+        "Dear Mom, this week I helped the villagers fix the old bridge."
+      ]
+    },
+    "art_district": {
+      "name": "Art District",
+      "nameVi": "Khu Nghệ thuật",
+      "areaPattern": "art.?district",
+      "communicative": [
+        "Describe artworks: colors, shapes and positions",
+        "Give and support opinions about art",
+        "Compare artworks using comparatives and superlatives",
+        "Use too and enough to talk about problems",
+        "Present your own artwork",
+        "Share and develop creative ideas with others"
+      ],
+      "communicativeVi": [
+        "Miêu tả tác phẩm nghệ thuật: màu sắc, hình khối và vị trí",
+        "Nêu và bảo vệ ý kiến về nghệ thuật",
+        "So sánh các tác phẩm bằng cấu trúc so sánh hơn và so sánh nhất",
+        "Dùng too và enough để nói về vấn đề",
+        "Thuyết trình về tác phẩm của chính mình",
+        "Chia sẻ và phát triển ý tưởng sáng tạo cùng người khác"
+      ],
+      "grammarFocus": [
+        {
+          "key": "comparative",
+          "label": "Comparatives, superlatives, too / enough",
+          "labelVi": "So sánh hơn, so sánh nhất, too / enough",
+          "example": "This mural is brighter than that one, but it isn't big enough."
+        },
+        {
+          "key": "there_is_are",
+          "label": "There is / There are for describing pictures",
+          "labelVi": "There is / There are để miêu tả tranh",
+          "example": "There is a yellow sun in the middle of the painting."
+        },
+        {
+          "key": "present_simple",
+          "label": "Present Simple for describing",
+          "labelVi": "Thì hiện tại đơn để miêu tả",
+          "example": "The painting shows a quiet harbor at sunrise."
+        },
+        {
+          "key": "should_advice",
+          "label": "Suggestions (should / could / How about...?)",
+          "labelVi": "Đưa ra gợi ý (should / could / How about...?)",
+          "example": "We should use brighter colors for the new mural."
+        }
+      ],
+      "vocabulary": [
+        "painting",
+        "mural",
+        "sculpture",
+        "sketch",
+        "photo",
+        "canvas",
+        "brush",
+        "color",
+        "bright",
+        "dark",
+        "colorful",
+        "in the background",
+        "in the foreground",
+        "in the middle",
+        "exhibition",
+        "artist",
+        "inspired by",
+        "in my opinion",
+        "more beautiful than",
+        "the most interesting"
+      ],
+      "modelSentences": [
+        "There is a big yellow sun in the middle of the wall.",
+        "In my opinion, this painting is more colorful than that one.",
+        "The old design is too dark and not bright enough.",
+        "How about a mural of the river with fish and birds?",
+        "My painting shows the old bridge at sunrise."
+      ]
+    },
+    "forgotten_valley": {
+      "name": "Forgotten Valley",
+      "nameVi": "Thung lũng Bị lãng quên",
+      "areaPattern": "forgotten|^valley$",
+      "communicative": [
+        "Describe terrain and landscapes",
+        "Plan steps with first, then and finally",
+        "Explain causes and results with because and so",
+        "Give advice and suggestions with should and need to",
+        "Discuss options and reach a decision",
+        "Talk about protecting the environment"
+      ],
+      "communicativeVi": [
+        "Miêu tả địa hình và cảnh quan",
+        "Lên kế hoạch theo từng bước với first, then và finally",
+        "Giải thích nguyên nhân và kết quả với because và so",
+        "Đưa ra lời khuyên và gợi ý với should và need to",
+        "Thảo luận các phương án và đi đến quyết định",
+        "Nói về việc bảo vệ môi trường"
+      ],
+      "grammarFocus": [
+        {
+          "key": "should_advice",
+          "label": "Should / need to for advice and plans",
+          "labelVi": "Should / need to để khuyên và lập kế hoạch",
+          "example": "We should plant trees, and we need to clear the path first."
+        },
+        {
+          "key": "there_is_are",
+          "label": "There is / There are for describing places",
+          "labelVi": "There is / There are để miêu tả nơi chốn",
+          "example": "There is a river in the middle of the valley."
+        },
+        {
+          "key": "future_will_going",
+          "label": "Will / be going to for plans",
+          "labelVi": "Will / be going to để nói về kế hoạch",
+          "example": "We're going to rebuild the bridge next week."
+        }
+      ],
+      "vocabulary": [
+        "valley",
+        "river",
+        "hill",
+        "cliff",
+        "path",
+        "bridge",
+        "forest",
+        "rocks",
+        "fallen tree",
+        "muddy",
+        "steep",
+        "rebuild",
+        "repair",
+        "plant",
+        "protect",
+        "pollution",
+        "first",
+        "then",
+        "because",
+        "so"
+      ],
+      "modelSentences": [
+        "There is a long river, and there are green hills on the right.",
+        "First, we need to clear the fallen trees. Then we can fix the bridge.",
+        "The river is low because rocks are blocking it, so the fields are dry.",
+        "We should plant trees along the river.",
+        "I think we should repair the old road. Do you agree?"
+      ]
+    },
+    "tech_co": {
+      "name": "Tech-Co",
+      "nameVi": "Công ty Tech-Co",
+      "areaPattern": "tech.?co",
+      "communicative": [
+        "Introduce yourself in a workplace",
+        "Make polite requests and offers",
+        "Arrange and confirm meetings",
+        "Explain a technical problem clearly",
+        "Write short, polite emails",
+        "Divide tasks and work as a team"
+      ],
+      "communicativeVi": [
+        "Giới thiệu bản thân ở nơi làm việc",
+        "Đưa ra lời yêu cầu và lời đề nghị lịch sự",
+        "Sắp xếp và xác nhận cuộc họp",
+        "Giải thích rõ ràng một sự cố kỹ thuật",
+        "Viết email ngắn gọn, lịch sự",
+        "Phân chia công việc và làm việc nhóm"
+      ],
+      "grammarFocus": [
+        {
+          "key": "polite_modal",
+          "label": "Polite modals (could, would, Would you mind...?)",
+          "labelVi": "Động từ khuyết thiếu lịch sự (could, would, Would you mind...?)",
+          "example": "Would you mind checking my report, please?"
+        },
+        {
+          "key": "future_will_going",
+          "label": "Will / be going to for plans and offers",
+          "labelVi": "Will / be going to cho kế hoạch và lời đề nghị",
+          "example": "I'll send you the file this afternoon."
+        },
+        {
+          "key": "present_simple",
+          "label": "Present Simple for routines and facts",
+          "labelVi": "Thì hiện tại đơn cho thói quen và sự thật",
+          "example": "The Help Desk opens at eight every morning."
+        }
+      ],
+      "vocabulary": [
+        "meeting",
+        "schedule",
+        "deadline",
+        "email",
+        "attachment",
+        "project",
+        "team leader",
+        "intern",
+        "help desk",
+        "password",
+        "log in",
+        "laptop",
+        "available",
+        "confirm",
+        "Would you mind...?",
+        "Could you...?",
+        "I'm afraid...",
+        "Best regards",
+        "task",
+        "presentation"
+      ],
+      "modelSentences": [
+        "Good morning! I'm the new intern. Could you tell me where the Meeting Studio is?",
+        "Could we meet on Wednesday afternoon?",
+        "My laptop won't turn on. Could you help me, please?",
+        "Would it be possible to have one more day for the report?",
+        "I'll do the design. Would you mind testing the app?"
+      ]
+    },
+    "old_oriaris": {
+      "name": "Old Oriaris",
+      "nameVi": "Oriaris Cổ",
+      "areaPattern": "old.?oriaris|oriaris",
+      "communicative": [
+        "Ask for and follow directions across town",
+        "Talk about local history and old photos",
+        "Tell stories with the Past Continuous and while / when",
+        "Talk about future plans with will and be going to",
+        "Help visitors and recommend places",
+        "Give a short presentation about a discovery"
+      ],
+      "communicativeVi": [
+        "Hỏi đường và làm theo chỉ dẫn trong thị trấn",
+        "Nói về lịch sử địa phương và những bức ảnh cũ",
+        "Kể chuyện với thì quá khứ tiếp diễn và while / when",
+        "Nói về kế hoạch tương lai với will và be going to",
+        "Giúp đỡ du khách và giới thiệu địa điểm",
+        "Thuyết trình ngắn về một phát hiện"
+      ],
+      "grammarFocus": [
+        {
+          "key": "past_continuous",
+          "label": "Past Continuous",
+          "labelVi": "Thì quá khứ tiếp diễn",
+          "example": "The band was playing when the doors opened."
+        },
+        {
+          "key": "while_when",
+          "label": "While / When",
+          "labelVi": "Liên từ While / When",
+          "example": "While I was sorting old boxes, I found a letter."
+        },
+        {
+          "key": "future_will_going",
+          "label": "Will / be going to",
+          "labelVi": "Thì tương lai với will / be going to",
+          "example": "We're going to open a small museum next year."
+        },
+        {
+          "key": "imperative_directions",
+          "label": "Imperatives for directions",
+          "labelVi": "Câu mệnh lệnh khi chỉ đường",
+          "example": "Walk past the market and cross the middle bridge."
+        }
+      ],
+      "vocabulary": [
+        "archive",
+        "archivist",
+        "history",
+        "old photo",
+        "letter",
+        "island",
+        "bridge",
+        "market",
+        "freight yard",
+        "hall",
+        "foreman",
+        "ore",
+        "while",
+        "when",
+        "in those days",
+        "years ago",
+        "museum",
+        "will",
+        "be going to",
+        "next year"
+      ],
+      "modelSentences": [
+        "How do I get to the Old Archive on the island?",
+        "While the band was playing, Lord Gusest was cutting the ribbon.",
+        "I was sorting old boxes when I found a letter.",
+        "We're going to open a small museum in Oriaris Hall.",
+        "You should visit Fushu market and cross the middle bridge."
+      ]
+    },
+    "wish_valley": {
+      "name": "Wish Valley",
+      "nameVi": "Thung lũng Ước nguyện",
+      "areaPattern": "wish.?valley",
+      "communicative": [
+        "Express wishes with I wish...",
+        "Ask for and give advice",
+        "Give advice with If I were you...",
+        "Talk about imaginary situations with the second conditional",
+        "Describe nature and peaceful places",
+        "Share traditions and values"
+      ],
+      "communicativeVi": [
+        "Bày tỏ mong ước với I wish...",
+        "Xin lời khuyên và đưa ra lời khuyên",
+        "Khuyên người khác với If I were you...",
+        "Nói về tình huống giả định với câu điều kiện loại 2",
+        "Miêu tả thiên nhiên và những nơi yên bình",
+        "Chia sẻ về truyền thống và giá trị"
+      ],
+      "grammarFocus": [
+        {
+          "key": "i_wish",
+          "label": "I wish + past (I wish I were / I wish I could)",
+          "labelVi": "Câu ước I wish + quá khứ (I wish I were / I wish I could)",
+          "example": "I wish I could swim like a fish."
+        },
+        {
+          "key": "if_i_were",
+          "label": "If I were you, I would...",
+          "labelVi": "Lời khuyên với If I were you, I would...",
+          "example": "If I were you, I would practice with a friend."
+        },
+        {
+          "key": "conditional_2",
+          "label": "Second conditional",
+          "labelVi": "Câu điều kiện loại 2",
+          "example": "If we had more money, we would build a library."
+        },
+        {
+          "key": "should_advice",
+          "label": "Should for advice",
+          "labelVi": "Should để đưa ra lời khuyên",
+          "example": "You should take a deep breath before you speak."
+        }
+      ],
+      "vocabulary": [
+        "wish",
+        "waterfall",
+        "rainbow",
+        "mist",
+        "garden",
+        "seeds",
+        "wildlife",
+        "deer",
+        "ranger",
+        "council",
+        "advice",
+        "nervous",
+        "brave",
+        "peaceful",
+        "tradition",
+        "I wish I could",
+        "If I were you",
+        "we would",
+        "should",
+        "protect"
+      ],
+      "modelSentences": [
+        "I wish I could stay by the waterfall all day.",
+        "I'm nervous about the meeting. What should I do?",
+        "If I were you, I would put up more signs.",
+        "If we had more money, we would build a small library.",
+        "In Vietnam, we make wishes at Tet, too."
+      ]
+    },
+    "vocalt": {
+      "name": "Vocalt – Greedy Land",
+      "nameVi": "Vocalt – Vùng đất Tham lam",
+      "areaPattern": "vocalt|greedy",
+      "communicative": [
+        "Buy and sell goods with clear prices and quantities",
+        "Negotiate politely and fairly",
+        "Clear up mistakes with money calmly",
+        "Manage and report resources as a team",
+        "Write polite order emails",
+        "Pitch a fair business idea"
+      ],
+      "communicativeVi": [
+        "Mua bán hàng hóa với giá cả và số lượng rõ ràng",
+        "Thương lượng lịch sự và công bằng",
+        "Bình tĩnh làm rõ những nhầm lẫn về tiền",
+        "Quản lý và báo cáo nguồn hàng theo nhóm",
+        "Viết email đặt hàng lịch sự",
+        "Trình bày một ý tưởng kinh doanh công bằng"
+      ],
+      "grammarFocus": [
+        {
+          "key": "polite_modal",
+          "label": "Polite offers and requests (Would you accept...? Could you...?)",
+          "labelVi": "Lời đề nghị và yêu cầu lịch sự (Would you accept...? Could you...?)",
+          "example": "Would you accept sixteen coins for two meters?"
+        },
+        {
+          "key": "countable_uncountable",
+          "label": "Countable & uncountable nouns",
+          "labelVi": "Danh từ đếm được và không đếm được",
+          "example": "We have twelve sacks of rice, but not much flour."
+        },
+        {
+          "key": "comparative",
+          "label": "Comparatives for prices and quality",
+          "labelVi": "So sánh hơn về giá cả và chất lượng",
+          "example": "Our prices are a little cheaper than other stalls."
+        },
+        {
+          "key": "future_will_going",
+          "label": "Will / be going to for plans",
+          "labelVi": "Will / be going to cho kế hoạch",
+          "example": "We will sell fruit from local farmers."
+        }
+      ],
+      "vocabulary": [
+        "market",
+        "stall",
+        "trader",
+        "customer",
+        "price",
+        "discount",
+        "budget",
+        "fair",
+        "deal",
+        "change",
+        "coins",
+        "receipt",
+        "ledger",
+        "supplies",
+        "sack",
+        "barrel",
+        "crate",
+        "order",
+        "delivery",
+        "profit"
+      ],
+      "modelSentences": [
+        "How much are the apples?",
+        "Would you accept sixteen coins? It's for our school play.",
+        "Excuse me, I think there's a mistake with my change.",
+        "We have twelve sacks of rice, but we don't have enough flour.",
+        "We will sell fruit from local farmers at fair prices."
+      ]
+    }
+  }
+}

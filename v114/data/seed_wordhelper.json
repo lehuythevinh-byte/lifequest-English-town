@@ -1,0 +1,1175 @@
+{
+  "version": "114.0",
+  "cases": [
+    {
+      "id": "W001",
+      "word": "bank",
+      "sentence": "We had a picnic on the bank of the river.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "bank#river",
+      "viMustInclude": ["bờ"],
+      "level": "A2"
+    },
+    {
+      "id": "W002",
+      "word": "bank",
+      "sentence": "The old woman keeps her savings in the bank, not under her bed.",
+      "mapKey": "english_town",
+      "expectedSense": "bank#finance",
+      "viMustInclude": ["ngân hàng"],
+      "level": "A2"
+    },
+    {
+      "id": "W003",
+      "word": "light",
+      "sentence": "It's too dark in here. Can you turn on the light?",
+      "mapKey": "english_town",
+      "expectedSense": "light#lamp",
+      "viMustInclude": ["đèn"],
+      "level": "A1"
+    },
+    {
+      "id": "W004",
+      "word": "light",
+      "sentence": "My new backpack is so light that I forget I'm wearing it.",
+      "mapKey": "english_town",
+      "expectedSense": "light#weight",
+      "viMustInclude": ["nhẹ"],
+      "level": "A2"
+    },
+    {
+      "id": "W005",
+      "word": "match",
+      "sentence": "Our school won the football match against Green Hill.",
+      "mapKey": "english_town",
+      "expectedSense": "match#game",
+      "viMustInclude": ["trận"],
+      "level": "A2"
+    },
+    {
+      "id": "W006",
+      "word": "match",
+      "sentence": "Grandpa used a match to light the old oil lamp.",
+      "mapKey": "years70",
+      "expectedSense": "match#fire",
+      "viMustInclude": ["diêm"],
+      "level": "A2"
+    },
+    {
+      "id": "W007",
+      "word": "match",
+      "sentence": "Do these blue socks match my new shoes?",
+      "mapKey": "english_town",
+      "expectedSense": "match#fit",
+      "viMustInclude": ["hợp"],
+      "level": "A2"
+    },
+    {
+      "id": "W008",
+      "word": "ring",
+      "sentence": "She wore a silver ring with a small green gem.",
+      "mapKey": "mineral_town",
+      "expectedSense": "ring#jewelry",
+      "viMustInclude": ["nhẫn"],
+      "level": "A2"
+    },
+    {
+      "id": "W009",
+      "word": "ring",
+      "sentence": "I was in the shower when my mobile started to ring.",
+      "mapKey": "english_town",
+      "expectedSense": "ring#sound",
+      "viMustInclude": ["chuông"],
+      "level": "A2"
+    },
+    {
+      "id": "W010",
+      "word": "bat",
+      "sentence": "Many bats live in the dark cave near the old mine.",
+      "mapKey": "mineral_town",
+      "expectedSense": "bat#animal",
+      "viMustInclude": ["dơi"],
+      "level": "A2"
+    },
+    {
+      "id": "W011",
+      "word": "bat",
+      "sentence": "He swung the bat and hit the ball over the fence.",
+      "mapKey": "english_town",
+      "expectedSense": "bat#sport",
+      "viMustInclude": ["gậy"],
+      "level": "A2"
+    },
+    {
+      "id": "W012",
+      "word": "right",
+      "sentence": "Is that the right answer to question five?",
+      "mapKey": "english_town",
+      "expectedSense": "right#correct",
+      "viMustInclude": ["đúng"],
+      "level": "A1"
+    },
+    {
+      "id": "W013",
+      "word": "right",
+      "sentence": "Every child has the right to go to school.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "right#entitlement",
+      "viMustInclude": ["quyền"],
+      "level": "B1"
+    },
+    {
+      "id": "W014",
+      "word": "fair",
+      "sentence": "It isn't fair that he got two cakes and I got none.",
+      "mapKey": "years70",
+      "expectedSense": "fair#just",
+      "viMustInclude": ["công bằng"],
+      "level": "A2"
+    },
+    {
+      "id": "W015",
+      "word": "fair",
+      "sentence": "We rode the big wheel and ate candy floss at the village fair.",
+      "mapKey": "years70",
+      "expectedSense": "fair#event",
+      "viMustInclude": ["hội chợ"],
+      "level": "B1"
+    },
+    {
+      "id": "W016",
+      "word": "change",
+      "sentence": "Here is your change: two coins and a small note.",
+      "mapKey": "mineral_town",
+      "expectedSense": "change#money",
+      "viMustInclude": ["tiền"],
+      "level": "A2"
+    },
+    {
+      "id": "W017",
+      "word": "change",
+      "sentence": "The town has changed so much since I was a child.",
+      "mapKey": "years70",
+      "expectedSense": "change#become",
+      "viMustInclude": ["thay đổi"],
+      "level": "A2"
+    },
+    {
+      "id": "W018",
+      "word": "bill",
+      "sentence": "The duck used its flat bill to catch small fish.",
+      "mapKey": "wish_valley",
+      "expectedSense": "bill#beak",
+      "viMustInclude": ["mỏ"],
+      "level": "B1"
+    },
+    {
+      "id": "W019",
+      "word": "bill",
+      "sentence": "Could we have the bill, please? The coffee was lovely.",
+      "mapKey": "english_town",
+      "expectedSense": "bill#payment",
+      "viMustInclude": ["hóa đơn"],
+      "level": "A2"
+    },
+    {
+      "id": "W020",
+      "word": "order",
+      "sentence": "Please put the books in alphabetical order on the shelf.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "order#sequence",
+      "viMustInclude": ["thứ tự"],
+      "level": "A2"
+    },
+    {
+      "id": "W021",
+      "word": "order",
+      "sentence": "Nobody dared to disobey the queen's order.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "order#command",
+      "viMustInclude": ["lệnh"],
+      "level": "B1"
+    },
+    {
+      "id": "W022",
+      "word": "note",
+      "sentence": "She sang the high note perfectly at the concert.",
+      "mapKey": "art_district",
+      "expectedSense": "note#music",
+      "viMustInclude": ["nốt"],
+      "level": "A2"
+    },
+    {
+      "id": "W023",
+      "word": "note",
+      "sentence": "The merchant counted the paper notes slowly, one by one.",
+      "mapKey": "vocalt",
+      "expectedSense": "note#money",
+      "viMustInclude": ["tiền"],
+      "level": "B1"
+    },
+    {
+      "id": "W024",
+      "word": "record",
+      "sentence": "She broke the school record for the 100-metre race.",
+      "mapKey": "english_town",
+      "expectedSense": "record#best",
+      "viMustInclude": ["kỷ lục"],
+      "level": "B1"
+    },
+    {
+      "id": "W025",
+      "word": "record",
+      "sentence": "Let's record our song and send it to Grandma.",
+      "mapKey": "art_district",
+      "expectedSense": "record#save",
+      "viMustInclude": ["ghi"],
+      "level": "B1"
+    },
+    {
+      "id": "W026",
+      "word": "present",
+      "sentence": "Each team will present its project to the class on Friday.",
+      "mapKey": "tech_co",
+      "expectedSense": "present#show",
+      "viMustInclude": ["trình"],
+      "level": "B1"
+    },
+    {
+      "id": "W027",
+      "word": "present",
+      "sentence": "At present, the museum is closed for repairs.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "present#now",
+      "viMustInclude": ["hiện tại"],
+      "level": "B1"
+    },
+    {
+      "id": "W028",
+      "word": "train",
+      "sentence": "The train to Minerals Town leaves from platform 2.",
+      "mapKey": "english_town",
+      "expectedSense": "train#vehicle",
+      "viMustInclude": ["tàu"],
+      "level": "A1"
+    },
+    {
+      "id": "W029",
+      "word": "train",
+      "sentence": "She trains her puppy to sit and wait.",
+      "mapKey": "wish_valley",
+      "expectedSense": "train#practice",
+      "viMustInclude": ["luyện"],
+      "level": "A2"
+    },
+    {
+      "id": "W030",
+      "word": "watch",
+      "sentence": "I check my watch every few minutes while I wait.",
+      "mapKey": "tech_co",
+      "expectedSense": "watch#clock",
+      "viMustInclude": ["đồng hồ"],
+      "level": "A1"
+    },
+    {
+      "id": "W031",
+      "word": "park",
+      "sentence": "You can't park your car in front of the hospital.",
+      "mapKey": "english_town",
+      "expectedSense": "park#car",
+      "viMustInclude": ["xe"],
+      "level": "A2"
+    },
+    {
+      "id": "W032",
+      "word": "rock",
+      "sentence": "My brother plays the guitar in a rock band.",
+      "mapKey": "art_district",
+      "expectedSense": "rock#music",
+      "viMustInclude": ["rock"],
+      "level": "A2"
+    },
+    {
+      "id": "W033",
+      "word": "rock",
+      "sentence": "The little boat rocked on the water all night.",
+      "mapKey": "wish_valley",
+      "expectedSense": "rock#move",
+      "viMustInclude": ["đung đưa"],
+      "level": "B1"
+    },
+    {
+      "id": "W034",
+      "word": "spring",
+      "sentence": "The villagers drank fresh water from a spring in the mountain.",
+      "mapKey": "years70",
+      "expectedSense": "spring#water",
+      "viMustInclude": ["nước"],
+      "level": "B1"
+    },
+    {
+      "id": "W035",
+      "word": "spring",
+      "sentence": "The old sofa is so worn that a spring is poking out.",
+      "mapKey": "years70",
+      "expectedSense": "spring#coil",
+      "viMustInclude": ["lò xo"],
+      "level": "B1"
+    },
+    {
+      "id": "W036",
+      "word": "fine",
+      "sentence": "After a day in the mine, everything was covered in fine dust.",
+      "mapKey": "mineral_town",
+      "expectedSense": "fine#thin",
+      "viMustInclude": ["mịn"],
+      "level": "B1"
+    },
+    {
+      "id": "W037",
+      "word": "fine",
+      "sentence": "The city gave the factory a huge fine for polluting the river.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "fine#penalty",
+      "viMustInclude": ["phạt"],
+      "level": "B1"
+    },
+    {
+      "id": "W038",
+      "word": "mean",
+      "sentence": "What does this word mean in Vietnamese?",
+      "mapKey": "english_town",
+      "expectedSense": "mean#signify",
+      "viMustInclude": ["nghĩa"],
+      "level": "A1"
+    },
+    {
+      "id": "W039",
+      "word": "mean",
+      "sentence": "It was mean of them to laugh at the new student.",
+      "mapKey": "english_town",
+      "expectedSense": "mean#unkind",
+      "viMustInclude": ["xấu tính"],
+      "level": "B1"
+    },
+    {
+      "id": "W040",
+      "word": "bright",
+      "sentence": "Linh is a bright girl who always finds the answer first.",
+      "mapKey": "english_town",
+      "expectedSense": "bright#clever",
+      "viMustInclude": ["thông minh"],
+      "level": "B1"
+    },
+    {
+      "id": "W041",
+      "word": "cold",
+      "sentence": "I caught a cold and stayed in bed for two days.",
+      "mapKey": "english_town",
+      "expectedSense": "cold#illness",
+      "viMustInclude": ["cảm"],
+      "level": "A2"
+    },
+    {
+      "id": "W042",
+      "word": "board",
+      "sentence": "Passengers can board the plane at gate 5.",
+      "mapKey": "english_town",
+      "expectedSense": "board#get-on",
+      "viMustInclude": ["lên"],
+      "level": "B1"
+    },
+    {
+      "id": "W043",
+      "word": "board",
+      "sentence": "The board will decide on the new office building next week.",
+      "mapKey": "tech_co",
+      "expectedSense": "board#group",
+      "viMustInclude": ["quản trị"],
+      "level": "B2"
+    },
+    {
+      "id": "W044",
+      "word": "check",
+      "sentence": "He wore a red and black check shirt to the party.",
+      "mapKey": "art_district",
+      "expectedSense": "check#pattern",
+      "viMustInclude": ["ca rô"],
+      "level": "B1"
+    },
+    {
+      "id": "W045",
+      "word": "check",
+      "sentence": "Excuse me, could we have the check? We need to leave soon.",
+      "mapKey": "english_town",
+      "expectedSense": "check#bill",
+      "viMustInclude": ["hóa đơn"],
+      "level": "B1"
+    },
+    {
+      "id": "W046",
+      "word": "file",
+      "sentence": "The blacksmith used a file to smooth the edge of the sword.",
+      "mapKey": "mineral_town",
+      "expectedSense": "file#tool",
+      "viMustInclude": ["giũa"],
+      "level": "B2"
+    },
+    {
+      "id": "W047",
+      "word": "file",
+      "sentence": "Don't forget to save the file before you close the computer.",
+      "mapKey": "tech_co",
+      "expectedSense": "file#document",
+      "viMustInclude": ["tin"],
+      "level": "A2"
+    },
+    {
+      "id": "W048",
+      "word": "mine",
+      "sentence": "Workers took the lift down into the mine at sunrise.",
+      "mapKey": "mineral_town",
+      "expectedSense": "mine#place",
+      "viMustInclude": ["mỏ"],
+      "level": "A2"
+    },
+    {
+      "id": "W049",
+      "word": "stamp",
+      "sentence": "The angry giant stamped his feet on the ground.",
+      "mapKey": "wish_valley",
+      "expectedSense": "stamp#feet",
+      "viMustInclude": ["giậm"],
+      "level": "B1"
+    },
+    {
+      "id": "W050",
+      "word": "table",
+      "sentence": "Look at the table on page 12 to compare the prices.",
+      "mapKey": "tech_co",
+      "expectedSense": "table#chart",
+      "viMustInclude": ["bảng"],
+      "level": "A2"
+    },
+    {
+      "id": "W051",
+      "word": "plant",
+      "sentence": "The new power plant gives electricity to the whole valley.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "plant#factory",
+      "viMustInclude": ["nhà máy"],
+      "level": "B1"
+    },
+    {
+      "id": "W052",
+      "word": "plant",
+      "sentence": "Let's plant some sunflowers along the fence.",
+      "mapKey": "wish_valley",
+      "expectedSense": "plant#put-in",
+      "viMustInclude": ["trồng"],
+      "level": "A2"
+    },
+    {
+      "id": "W053",
+      "word": "play",
+      "sentence": "The students acted in a play about the old kingdom.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "play#theater",
+      "viMustInclude": ["kịch"],
+      "level": "A2"
+    },
+    {
+      "id": "W054",
+      "word": "point",
+      "sentence": "That's a good point. I hadn't thought of that.",
+      "mapKey": "tech_co",
+      "expectedSense": "point#idea",
+      "viMustInclude": ["ý"],
+      "level": "B1"
+    },
+    {
+      "id": "W055",
+      "word": "point",
+      "sentence": "The guide pointed at the waterfall and smiled.",
+      "mapKey": "wish_valley",
+      "expectedSense": "point#gesture",
+      "viMustInclude": ["chỉ"],
+      "level": "A2"
+    },
+    {
+      "id": "W056",
+      "word": "run",
+      "sentence": "My aunt runs a small inn near the mine.",
+      "mapKey": "mineral_town",
+      "expectedSense": "run#manage",
+      "viMustInclude": ["quản lý"],
+      "level": "B1"
+    },
+    {
+      "id": "W057",
+      "word": "run",
+      "sentence": "This laptop runs slowly when too many apps are open.",
+      "mapKey": "tech_co",
+      "expectedSense": "run#operate",
+      "viMustInclude": ["chạy"],
+      "level": "B1"
+    },
+    {
+      "id": "W058",
+      "word": "sign",
+      "sentence": "Please sign your name at the bottom of the form.",
+      "mapKey": "tech_co",
+      "expectedSense": "sign#signature",
+      "viMustInclude": ["ký"],
+      "level": "A2"
+    },
+    {
+      "id": "W059",
+      "word": "sign",
+      "sentence": "A sore throat can be the first sign of a cold.",
+      "mapKey": "english_town",
+      "expectedSense": "sign#symbol",
+      "viMustInclude": ["dấu hiệu"],
+      "level": "B1"
+    },
+    {
+      "id": "W060",
+      "word": "store",
+      "sentence": "Squirrels store nuts for the winter.",
+      "mapKey": "wish_valley",
+      "expectedSense": "store#keep",
+      "viMustInclude": ["trữ"],
+      "level": "B1"
+    },
+    {
+      "id": "W061",
+      "word": "tie",
+      "sentence": "Tie the boat to the tree so the river doesn't take it.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "tie#fasten",
+      "viMustInclude": ["buộc"],
+      "level": "A2"
+    },
+    {
+      "id": "W062",
+      "word": "tie",
+      "sentence": "After ninety minutes, it was still a tie: two goals each.",
+      "mapKey": "english_town",
+      "expectedSense": "tie#draw",
+      "viMustInclude": ["hòa"],
+      "level": "B1"
+    },
+    {
+      "id": "W063",
+      "word": "wave",
+      "sentence": "A huge wave crashed onto the beach.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "wave#water",
+      "viMustInclude": ["sóng"],
+      "level": "A2"
+    },
+    {
+      "id": "W064",
+      "word": "wave",
+      "sentence": "Mai waved to me from across the street.",
+      "mapKey": "english_town",
+      "expectedSense": "wave#hand",
+      "viMustInclude": ["vẫy"],
+      "level": "A2"
+    },
+    {
+      "id": "W065",
+      "word": "well",
+      "sentence": "The villagers pulled water from the old well with a bucket.",
+      "mapKey": "years70",
+      "expectedSense": "well#water",
+      "viMustInclude": ["giếng"],
+      "level": "A2"
+    },
+    {
+      "id": "W066",
+      "word": "well",
+      "sentence": "Mum stayed home today because she isn't well.",
+      "mapKey": "english_town",
+      "expectedSense": "well#healthy",
+      "viMustInclude": ["khỏe"],
+      "level": "A2"
+    },
+    {
+      "id": "W067",
+      "word": "letter",
+      "sentence": "'Apple' begins with the letter A.",
+      "mapKey": "english_town",
+      "expectedSense": "letter#alphabet",
+      "viMustInclude": ["chữ"],
+      "level": "A1"
+    },
+    {
+      "id": "W068",
+      "word": "key",
+      "sentence": "One key on my laptop is stuck.",
+      "mapKey": "tech_co",
+      "expectedSense": "key#keyboard",
+      "viMustInclude": ["phím"],
+      "level": "A2"
+    },
+    {
+      "id": "W069",
+      "word": "key",
+      "sentence": "I can't open the door because I've lost my key.",
+      "mapKey": "english_town",
+      "expectedSense": "key#lock",
+      "viMustInclude": ["chìa khóa"],
+      "level": "A1"
+    },
+    {
+      "id": "W070",
+      "word": "last",
+      "sentence": "Last week, we visited a new exhibition in the Art District.",
+      "mapKey": "art_district",
+      "expectedSense": "last#previous",
+      "viMustInclude": ["trước"],
+      "level": "A1"
+    },
+    {
+      "id": "W071",
+      "word": "last",
+      "sentence": "The festival lasts a whole week.",
+      "mapKey": "years70",
+      "expectedSense": "last#continue",
+      "viMustInclude": ["kéo dài"],
+      "level": "B1"
+    },
+    {
+      "id": "W072",
+      "word": "left",
+      "sentence": "There is only one cake left. Who wants it?",
+      "mapKey": "english_town",
+      "expectedSense": "left#remaining",
+      "viMustInclude": ["còn lại"],
+      "level": "A2"
+    },
+    {
+      "id": "W073",
+      "word": "left",
+      "sentence": "Grandpa left the village when he was sixteen.",
+      "mapKey": "years70",
+      "expectedSense": "left#leave",
+      "viMustInclude": ["rời"],
+      "level": "A2"
+    },
+    {
+      "id": "W074",
+      "word": "stage",
+      "sentence": "We are in the first stage of rebuilding the bridge.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "stage#phase",
+      "viMustInclude": ["giai đoạn"],
+      "level": "B1"
+    },
+    {
+      "id": "W075",
+      "word": "figure",
+      "sentence": "I can't figure out how to fix this printer.",
+      "mapKey": "tech_co",
+      "expectedSense": "figure#solve",
+      "viMustInclude": ["ra"],
+      "level": "B1"
+    },
+    {
+      "id": "W076",
+      "word": "figure",
+      "sentence": "The museum tells the story of famous figures from the town's past.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "figure#person",
+      "viMustInclude": ["nhân vật"],
+      "level": "B2"
+    },
+    {
+      "id": "W077",
+      "word": "tip",
+      "sentence": "We left a tip for the friendly waiter.",
+      "mapKey": "english_town",
+      "expectedSense": "tip#money",
+      "viMustInclude": ["tiền"],
+      "level": "B1"
+    },
+    {
+      "id": "W078",
+      "word": "trade",
+      "sentence": "My uncle learned his trade as a blacksmith's apprentice.",
+      "mapKey": "mineral_town",
+      "expectedSense": "trade#craft",
+      "viMustInclude": ["nghề"],
+      "level": "B2"
+    },
+    {
+      "id": "W079",
+      "word": "deal",
+      "sentence": "The two merchants made a deal and shook hands.",
+      "mapKey": "vocalt",
+      "expectedSense": "deal#agreement",
+      "viMustInclude": ["thỏa thuận"],
+      "level": "B1"
+    },
+    {
+      "id": "W080",
+      "word": "charge",
+      "sentence": "Ms. Lan is in charge of the art exhibition.",
+      "mapKey": "art_district",
+      "expectedSense": "charge#responsible",
+      "viMustInclude": ["phụ trách"],
+      "level": "B1"
+    },
+    {
+      "id": "W081",
+      "word": "cover",
+      "sentence": "The book has a dragon on the front cover.",
+      "mapKey": "art_district",
+      "expectedSense": "cover#book",
+      "viMustInclude": ["bìa"],
+      "level": "A2"
+    },
+    {
+      "id": "W082",
+      "word": "draw",
+      "sentence": "Every summer, the waterfall draws thousands of tourists.",
+      "mapKey": "wish_valley",
+      "expectedSense": "draw#pull",
+      "viMustInclude": ["thu hút"],
+      "level": "B1"
+    },
+    {
+      "id": "W083",
+      "word": "express",
+      "sentence": "Take the express train. It only stops twice.",
+      "mapKey": "english_town",
+      "expectedSense": "express#fast",
+      "viMustInclude": ["tốc hành"],
+      "level": "B1"
+    },
+    {
+      "id": "W084",
+      "word": "feature",
+      "sentence": "Her eyes are her most beautiful feature.",
+      "mapKey": "art_district",
+      "expectedSense": "feature#face",
+      "viMustInclude": ["nét"],
+      "level": "B1"
+    },
+    {
+      "id": "W085",
+      "word": "field",
+      "sentence": "Dr. Minh is famous in his field.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "field#subject",
+      "viMustInclude": ["lĩnh vực"],
+      "level": "B1"
+    },
+    {
+      "id": "W086",
+      "word": "handle",
+      "sentence": "Can you handle three projects at the same time?",
+      "mapKey": "tech_co",
+      "expectedSense": "handle#deal",
+      "viMustInclude": ["xử lý"],
+      "level": "B1"
+    },
+    {
+      "id": "W087",
+      "word": "interest",
+      "sentence": "The bank pays five percent interest on your savings.",
+      "mapKey": "english_town",
+      "expectedSense": "interest#money",
+      "viMustInclude": ["lãi"],
+      "level": "B1"
+    },
+    {
+      "id": "W088",
+      "word": "mark",
+      "sentence": "There's a coffee mark on your white shirt.",
+      "mapKey": "english_town",
+      "expectedSense": "mark#stain",
+      "viMustInclude": ["vết"],
+      "level": "A2"
+    },
+    {
+      "id": "W089",
+      "word": "miss",
+      "sentence": "I really miss my grandparents in the village.",
+      "mapKey": "years70",
+      "expectedSense": "miss#feel",
+      "viMustInclude": ["nhớ"],
+      "level": "A2"
+    },
+    {
+      "id": "W090",
+      "word": "miss",
+      "sentence": "Good morning, Miss Hoa!",
+      "mapKey": "english_town",
+      "expectedSense": "miss#title",
+      "viMustInclude": ["cô"],
+      "level": "A1"
+    },
+    {
+      "id": "W091",
+      "word": "pitch",
+      "sentence": "The singer's voice has a very high pitch.",
+      "mapKey": "art_district",
+      "expectedSense": "pitch#sound",
+      "viMustInclude": ["cao độ"],
+      "level": "B2"
+    },
+    {
+      "id": "W092",
+      "word": "rest",
+      "sentence": "I'll eat half now and save the rest for later.",
+      "mapKey": "english_town",
+      "expectedSense": "rest#remaining",
+      "viMustInclude": ["còn lại"],
+      "level": "A2"
+    },
+    {
+      "id": "W093",
+      "word": "scale",
+      "sentence": "Put the ore on the scale to see how heavy it is.",
+      "mapKey": "mineral_town",
+      "expectedSense": "scale#weigh",
+      "viMustInclude": ["cân"],
+      "level": "B1"
+    },
+    {
+      "id": "W094",
+      "word": "season",
+      "sentence": "Season the soup with a little salt and pepper.",
+      "mapKey": "english_town",
+      "expectedSense": "season#flavor",
+      "viMustInclude": ["nêm"],
+      "level": "B1"
+    },
+    {
+      "id": "W095",
+      "word": "set",
+      "sentence": "The sun sets behind the mountains at six.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "set#sun",
+      "viMustInclude": ["lặn"],
+      "level": "A2"
+    },
+    {
+      "id": "W096",
+      "word": "space",
+      "sentence": "Is there enough space in your bag for my book?",
+      "mapKey": "english_town",
+      "expectedSense": "space#room",
+      "viMustInclude": ["chỗ"],
+      "level": "A2"
+    },
+    {
+      "id": "W097",
+      "word": "star",
+      "sentence": "The film star signed autographs for her fans.",
+      "mapKey": "art_district",
+      "expectedSense": "star#famous",
+      "viMustInclude": ["sao"],
+      "level": "A2"
+    },
+    {
+      "id": "W098",
+      "word": "step",
+      "sentence": "Mind the steps. They are slippery after the rain.",
+      "mapKey": "english_town",
+      "expectedSense": "step#stair",
+      "viMustInclude": ["bậc"],
+      "level": "A2"
+    },
+    {
+      "id": "W099",
+      "word": "story",
+      "sentence": "The hotel is ten stories high.",
+      "mapKey": "english_town",
+      "expectedSense": "story#floor",
+      "viMustInclude": ["tầng"],
+      "level": "B1"
+    },
+    {
+      "id": "W100",
+      "word": "trip",
+      "sentence": "Be careful not to trip over that rock.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "trip#fall",
+      "viMustInclude": ["vấp"],
+      "level": "B1"
+    },
+    {
+      "id": "W101",
+      "word": "type",
+      "sentence": "Can you type faster than your brother?",
+      "mapKey": "tech_co",
+      "expectedSense": "type#keyboard",
+      "viMustInclude": ["gõ"],
+      "level": "A2"
+    },
+    {
+      "id": "W102",
+      "word": "view",
+      "sentence": "In my view, we should rebuild the bridge first.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "view#opinion",
+      "viMustInclude": ["quan điểm"],
+      "level": "B1"
+    },
+    {
+      "id": "W103",
+      "word": "coach",
+      "sentence": "We took a coach from the city to the mountains.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "coach#bus",
+      "viMustInclude": ["xe"],
+      "level": "A2"
+    },
+    {
+      "id": "W104",
+      "word": "coach",
+      "sentence": "The queen arrived in a golden coach pulled by four horses.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "coach#horse",
+      "viMustInclude": ["xe ngựa"],
+      "level": "B1"
+    },
+    {
+      "id": "W105",
+      "word": "book",
+      "sentence": "I'd like to book a room for two nights.",
+      "mapKey": "english_town",
+      "expectedSense": "book#reserve",
+      "viMustInclude": ["đặt"],
+      "level": "A2"
+    },
+    {
+      "id": "W106",
+      "word": "fall",
+      "sentence": "Leaves turn red and yellow in the fall.",
+      "mapKey": "wish_valley",
+      "expectedSense": "fall#autumn",
+      "viMustInclude": ["thu"],
+      "level": "A2"
+    },
+    {
+      "id": "W107",
+      "word": "fly",
+      "sentence": "There's a fly in my soup!",
+      "mapKey": "english_town",
+      "expectedSense": "fly#insect",
+      "viMustInclude": ["ruồi"],
+      "level": "A2"
+    },
+    {
+      "id": "W108",
+      "word": "kind",
+      "sentence": "What kind of gems can you find in this mine?",
+      "mapKey": "mineral_town",
+      "expectedSense": "kind#type",
+      "viMustInclude": ["loại"],
+      "level": "A1"
+    },
+    {
+      "id": "W109",
+      "word": "land",
+      "sentence": "The plane will land in ten minutes.",
+      "mapKey": "english_town",
+      "expectedSense": "land#arrive",
+      "viMustInclude": ["hạ cánh"],
+      "level": "A2"
+    },
+    {
+      "id": "W110",
+      "word": "capital",
+      "sentence": "Always start a sentence with a capital letter.",
+      "mapKey": "english_town",
+      "expectedSense": "capital#letter",
+      "viMustInclude": ["hoa"],
+      "level": "A2"
+    },
+    {
+      "id": "W111",
+      "word": "current",
+      "sentence": "Don't swim here. The current is very strong.",
+      "mapKey": "forgotten_valley",
+      "expectedSense": "current#flow",
+      "viMustInclude": ["dòng"],
+      "level": "B1"
+    },
+    {
+      "id": "W112",
+      "word": "pupil",
+      "sentence": "The pupils of a cat's eyes get bigger in the dark.",
+      "mapKey": "wish_valley",
+      "expectedSense": "pupil#eye",
+      "viMustInclude": ["con ngươi"],
+      "level": "B2"
+    },
+    {
+      "id": "W113",
+      "word": "case",
+      "sentence": "The detective finally solved the case.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "case#crime",
+      "viMustInclude": ["vụ"],
+      "level": "B1"
+    },
+    {
+      "id": "W114",
+      "word": "line",
+      "sentence": "There was a long line of people outside the cinema.",
+      "mapKey": "english_town",
+      "expectedSense": "line#queue",
+      "viMustInclude": ["hàng"],
+      "level": "A2"
+    },
+    {
+      "id": "W115",
+      "word": "return",
+      "sentence": "Please return the book to the library by Friday.",
+      "mapKey": "english_town",
+      "expectedSense": "return#give",
+      "viMustInclude": ["trả"],
+      "level": "A2"
+    },
+    {
+      "id": "W116",
+      "word": "bargain",
+      "sentence": "These boots were a real bargain at half price.",
+      "mapKey": "vocalt",
+      "expectedSense": "bargain#cheap",
+      "viMustInclude": ["hời"],
+      "level": "B1"
+    },
+    {
+      "id": "W117",
+      "word": "square",
+      "sentence": "Let's meet at the fountain in the town square.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "square#place",
+      "viMustInclude": ["quảng trường"],
+      "level": "A2"
+    },
+    {
+      "id": "W118",
+      "word": "press",
+      "sentence": "The mayor answered questions from the press.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "press#news",
+      "viMustInclude": ["báo chí"],
+      "level": "B1"
+    },
+    {
+      "id": "W119",
+      "word": "watch",
+      "sentence": "We watched a funny movie at the cinema last night.",
+      "mapKey": "english_town",
+      "expectedSense": "watch#look",
+      "viMustInclude": ["xem"],
+      "level": "A1"
+    },
+    {
+      "id": "W120",
+      "word": "cold",
+      "sentence": "Put on your coat. It's really cold outside.",
+      "mapKey": "english_town",
+      "expectedSense": "cold#temperature",
+      "viMustInclude": ["lạnh"],
+      "level": "A1"
+    },
+    {
+      "id": "W121",
+      "word": "stamp",
+      "sentence": "I need a stamp to send this letter to Hanoi.",
+      "mapKey": "english_town",
+      "expectedSense": "stamp#postage",
+      "viMustInclude": ["tem"],
+      "level": "A2"
+    },
+    {
+      "id": "W122",
+      "word": "sign",
+      "sentence": "The sign says the museum is closed today.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "sign#notice",
+      "viMustInclude": ["biển"],
+      "level": "A2"
+    },
+    {
+      "id": "W123",
+      "word": "librarian",
+      "sentence": "Ask the librarian where the history books are.",
+      "mapKey": "english_town",
+      "expectedSense": "librarian#noun",
+      "viMustInclude": ["thủ thư"],
+      "level": "A2"
+    },
+    {
+      "id": "W124",
+      "word": "blacksmith",
+      "sentence": "The blacksmith hammered the hot metal into a horseshoe.",
+      "mapKey": "mineral_town",
+      "expectedSense": "blacksmith#noun",
+      "viMustInclude": ["thợ rèn"],
+      "level": "B1"
+    },
+    {
+      "id": "W125",
+      "word": "waterfall",
+      "sentence": "We could hear the waterfall before we could see it.",
+      "mapKey": "wish_valley",
+      "expectedSense": "waterfall#noun",
+      "viMustInclude": ["thác"],
+      "level": "A2"
+    },
+    {
+      "id": "W126",
+      "word": "negotiate",
+      "sentence": "The two traders negotiated for an hour before agreeing on a price.",
+      "mapKey": "vocalt",
+      "expectedSense": "negotiate#verb",
+      "viMustInclude": ["đàm phán"],
+      "level": "B2"
+    },
+    {
+      "id": "W127",
+      "word": "deadline",
+      "sentence": "The deadline for the report is Friday at noon.",
+      "mapKey": "tech_co",
+      "expectedSense": "deadline#noun",
+      "viMustInclude": ["hạn"],
+      "level": "B1"
+    },
+    {
+      "id": "W128",
+      "word": "ancient",
+      "sentence": "These ancient coins were found under the old market.",
+      "mapKey": "old_oriaris",
+      "expectedSense": "ancient#adjective",
+      "viMustInclude": ["cổ"],
+      "level": "B1"
+    },
+    {
+      "id": "W129",
+      "word": "exhibition",
+      "sentence": "The photography exhibition opens next Saturday.",
+      "mapKey": "art_district",
+      "expectedSense": "exhibition#noun",
+      "viMustInclude": ["triển lãm"],
+      "level": "B1"
+    },
+    {
+      "id": "W130",
+      "word": "harvest",
+      "sentence": "The whole village helped with the rice harvest.",
+      "mapKey": "years70",
+      "expectedSense": "harvest#noun",
+      "viMustInclude": ["thu hoạch"],
+      "level": "B1"
+    }
+  ]
+}

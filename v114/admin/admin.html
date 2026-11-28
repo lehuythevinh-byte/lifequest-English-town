@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LifeQuest · Quản trị</title>
+<style>
+  :root { color-scheme: dark; --bg:#121a24; --card:#1b2633; --line:#33465a; --text:#e8eef7; --muted:#93a6bd; --accent:#f6ce85; --ok:#7fd3a4; --bad:#e58a8a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 4px; color:var(--accent); }
+  h2 { font-size:17px; margin:0 0 12px; }
+  .muted { color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:16px 0; }
+  label { display:block; margin:8px 0 4px; color:var(--muted); font-size:13px; }
+  input { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:#0f1620; color:var(--text); font:inherit; }
+  button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#24364a; color:var(--text); font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); color:#1b1b1b; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  .row > div { flex:1 1 200px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+  .msg { min-height:22px; margin-top:8px; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LifeQuest · Quản trị</h1>
+  <p class="muted">Tài khoản Owner/Admin lưu trong cơ sở dữ liệu quản trị của máy chủ (PostgreSQL Supabase hoặc SQLite cục bộ). Trang này không cần và không hiển thị mật khẩu cơ sở dữ liệu.</p>
+
+  <section class="card" id="login">
+    <h2>Đăng nhập quản trị</h2>
+    <form id="loginForm" autocomplete="on">
+      <label for="u">Tên đăng nhập</label><input id="u" name="username" autocomplete="username" required>
+      <label for="p">Mật khẩu</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:12px"><button class="primary" type="submit">Đăng nhập</button></div>
+      <div class="msg" id="loginMsg" role="status"></div>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div><b id="who"></b> <span class="pill" id="role"></span> <span class="muted" id="dbmode"></span></div>
+        <div style="flex:0 0 auto"><button id="logout" type="button">Đăng xuất</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Đổi mật khẩu</h2>
+      <form id="pwForm" class="row">
+        <div><label for="op">Mật khẩu hiện tại</label><input id="op" type="password" autocomplete="current-password" required></div>
+        <div><label for="np">Mật khẩu mới (12–128 ký tự)</label><input id="np" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+        <div style="flex:0 0 auto"><button type="submit">Đổi mật khẩu</button></div>
+      </form>
+      <div class="msg" id="pwMsg" role="status"></div>
+    </section>
+
+    <div id="ownerArea" hidden>
+      <section class="card">
+        <h2>Tài khoản quản trị</h2>
+        <table><thead><tr><th>Tên đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Tạo lúc</th><th></th></tr></thead><tbody id="accounts"></tbody></table>
+        <form id="newForm" class="row" style="margin-top:14px">
+          <div><label for="nu">Tên đăng nhập mới (3–32 ký tự thường)</label><input id="nu" pattern="[a-z0-9][a-z0-9_.\-]{2,31}" required></div>
+          <div><label for="npw">Mật khẩu (12–128 ký tự)</label><input id="npw" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
+          <div style="flex:0 0 auto"><button type="submit">Tạo Admin</button></div>
+        </form>
+        <div class="msg" id="accMsg" role="status"></div>
+      </section>
+      <section class="card">
+        <h2>Nhật ký thao tác (100 mục gần nhất)</h2>
+        <table><thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Sự kiện</th><th>Đối tượng</th></tr></thead><tbody id="audit"></tbody></table>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const EVENTS = { owner_created: 'Tạo Owner', login: 'Đăng nhập', logout: 'Đăng xuất', password_changed: 'Đổi mật khẩu', admin_created: 'Tạo Admin', admin_enabled: 'Bật Admin', admin_disabled: 'Khoá Admin', owner_password_reset: 'Đặt lại mật khẩu Owner' };
+  const time = (ms) => (ms ? new Date(Number(ms)).toLocaleString('vi-VN') : '');
+  const say = (el, text, ok) => { el.textContent = text || ''; el.className = 'msg ' + (text ? (ok ? 'ok' : 'bad') : ''); };
+  async function api(path, method = 'GET', body) {
+    const r = await fetch(path, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+    let data = {}; try { data = await r.json(); } catch {}
+    if (!r.ok) throw Object.assign(new Error(typeof data.error === 'string' ? data.error : 'Lỗi ' + r.status), { status: r.status });
+    return data;
+  }
+  const cell = (text) => { const td = document.createElement('td'); td.textContent = text == null ? '' : String(text); return td; };
+  async function loadOwner() {
+    const [{ accounts }, { events }] = await Promise.all([api('/api/admin/accounts'), api('/api/admin/audit')]);
+    const tb = $('accounts'); tb.replaceChildren();
+    for (const a of accounts) {
+      const tr = document.createElement('tr');
+      tr.append(cell(a.username), cell(a.role === 'owner' ? 'Owner' : 'Admin'), cell(a.active ? 'Đang hoạt động' : 'Đã khoá'), cell(time(a.created_at)));
+      const td = document.createElement('td');
+      if (a.role === 'admin') {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = a.active ? 'Khoá' : 'Mở khoá';
+        b.onclick = async () => { b.disabled = true; try { await api('/api/admin/accounts/status', 'POST', { username: a.username, active: !a.active }); say($('accMsg'), 'Đã cập nhật ' + a.username + '.', true); await loadOwner(); } catch (e) { say($('accMsg'), e.message); b.disabled = false; } };
+        td.append(b);
+      }
+      tr.append(td); tb.append(tr);
+    }
+    const au = $('audit'); au.replaceChildren();
+    for (const e of events) { const tr = document.createElement('tr'); tr.append(cell(time(e.created_at)), cell(e.actor || '—'), cell(EVENTS[e.event] || e.event), cell(e.target || '')); au.append(tr); }
+  }
+  async function show() {
+    try {
+      const { user, database } = await api('/api/admin/me');
+      $('login').hidden = true; $('app').hidden = false;
+      $('who').textContent = user.username; $('role').textContent = user.role === 'owner' ? 'Owner' : 'Admin';
+      $('dbmode').textContent = database ? '· CSDL: ' + database : '';
+      $('ownerArea').hidden = user.role !== 'owner';
+      if (user.role === 'owner') await loadOwner();
+    } catch (e) {
+      $('login').hidden = false; $('app').hidden = true;
+      if (e.status === 503) say($('loginMsg'), e.message);
+    }
+  }
+  $('loginForm').onsubmit = async (ev) => {
+    ev.preventDefault(); say($('loginMsg'), '');
+    try { await api('/api/admin/login', 'POST', { username: $('u').value.trim().toLowerCase(), password: $('p').value }); $('p').value = ''; await show(); }
+    catch (e) { say($('loginMsg'), e.message); }
+  };
+  $('logout').onclick = async () => { try { await api('/api/admin/logout', 'POST', {}); } catch {} location.reload(); };
+  $('pwForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try { await api('/api/admin/password', 'POST', { oldPassword: $('op').value, newPassword: $('np').value }); say($('pwMsg'), 'Đã đổi mật khẩu. Hãy đăng nhập lại.', true); setTimeout(() => location.reload(), 1200); }
+    catch (e) { say($('pwMsg'), e.message); }
+  };
+  $('newForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try { await api('/api/admin/accounts', 'POST', { username: $('nu').value.trim(), password: $('npw').value }); $('nu').value = ''; $('npw').value = ''; say($('accMsg'), 'Đã tạo Admin.', true); await loadOwner(); }
+    catch (e) { say($('accMsg'), e.message); }
+  };
+  show();
+})();
+</script>
+</body>
+</html>

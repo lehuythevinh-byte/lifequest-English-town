@@ -1,0 +1,407 @@
+{
+  "title": "LifeQuest V114 – bảng nghiệm thu 50 yêu cầu",
+  "updated": "2026-11-28 (V114.1.0)",
+  "rule": "TESTED = có kiểm thử tự động hoặc kiểm thử chạy trong trình duyệt với kết quả lưu lại. IMPLEMENTED = mã nguồn hoạt động và liên kết với game nhưng chưa có kiểm thử riêng. VERIFIED chỉ dùng khi có minh chứng từ thử nghiệm thật với học sinh/giáo viên — hiện chưa có yêu cầu nào đạt mức này.",
+  "items": [
+    {
+      "n": 1,
+      "title": "Intelligent Placement Test",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "placement_bank.json 160 câu (8 kỹ năng × 5 mức); placement.js chọn câu thích ứng 12–20 câu; chạy thử trong trình duyệt: độ khó tăng A2→B1→B2 khi đúng, giảm khi sai, dừng ở 16 câu",
+      "gaps": "Độ khó từng câu là ước lượng của người soạn, chưa hiệu chỉnh bằng dữ liệu học sinh; mức CEFR chỉ là tham chiếu"
+    },
+    {
+      "n": 2,
+      "title": "Adaptive Difficulty Engine",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "lqe-difficulty.js (cửa sổ 12 lượt, tối thiểu 6 minh chứng, cooldown 6, hysteresis); 52/52 test độ khó PASS; tuỳ chọn dễ hơn/khó hơn/tắt",
+      "gaps": "Ngưỡng cần hiệu chỉnh sau thử nghiệm thật"
+    },
+    {
+      "n": 3,
+      "title": "Skill DNA Profile",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "profile.js: 8 kỹ năng, số minh chứng, độ tin cậy, lịch sử, radar/biểu đồ tiến trình, ẩn điểm khi chưa đủ dữ liệu; trang hiển thị không lỗi",
+      "gaps": "Chưa có kiểm thử riêng cho cách quy đổi lượt hội thoại thành điểm kỹ năng"
+    },
+    {
+      "n": 4,
+      "title": "Context Awareness Engine",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "context.js lấy bản đồ, NPC, tính cách, nhiệm vụ, toà nhà, thế giới, hội thoại gần đây, hồ sơ, độ khó từ game thật; pipeline.cjs lọc trường và giới hạn kích thước; chạy trong trình duyệt với NPC Lily/Officer Davis",
+      "gaps": "Chất lượng ngữ cảnh của Claude thật chưa đo (chế độ live chưa chạy)"
+    },
+    {
+      "n": 5,
+      "title": "AI Response Validator",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "lqe-validator.js 14 nhóm kiểm tra + phát hiện mâu thuẫn/nhầm đại từ (cảnh báo E17); PASS/REPAIR/REGENERATE/FALLBACK/BLOCK; mock: ngữ cảnh 80/80, nhiều lượt 40/40; bộ độc lập v2 nhiều lượt 3/10; API regen_success/regen_fallback/output_block PASS",
+      "gaps": "Phát hiện mâu thuẫn/nhầm đại từ/mất ngữ cảnh trên câu mới còn yếu (3/10); chỉ cảnh báo, không chặn"
+    },
+    {
+      "n": 6,
+      "title": "Advanced Grammar Correction Engine",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "11 loại lỗi; thẻ sửa lỗi đầy đủ; bộ quy tắc cục bộ dự phòng (thêm luật to-infinitive, số nhiều sau số đếm); mock 100/100",
+      "gaps": "Độ chính xác sửa lỗi của Claude thật chưa đo"
+    },
+    {
+      "n": 7,
+      "title": "Intent Preservation Engine",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "lqe-intent.js: phủ định, chủ thể, thì, địa điểm, chắc chắn, mong muốn/nghĩa vụ/lời khuyên, quan điểm, số lượng, thêm/bớt dữ kiện, đảo vai trò; 70/70 test PASS; held-out v1 10/10 (đã chỉnh); bộ độc lập v2 9/15",
+      "gaps": "Bộ độc lập v2: gắn cờ nhầm khi sửa dạng từ bất quy tắc (mans→men, swimmed→swam), did'nt, Their→They're, I thinks→I think"
+    },
+    {
+      "n": 8,
+      "title": "AI Self-Correction System",
+      "priority": "P0",
+      "status": "IMPLEMENTED",
+      "evidence": "Nút ⚑ dưới mỗi phản hồi, 9 lý do, /api/v114/review (gọi thử qua máy chủ mock), lưu bản gốc và bản xem xét lại (có đồng ý), ghi rõ 'chưa xác minh'",
+      "gaps": "Chưa có test tự động cho /api/v114/review"
+    },
+    {
+      "n": 9,
+      "title": "Speaking Lab",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "speaking.js 11 chế độ, chân dung NPC từ sprite game, phụ đề, tốc độ giọng, micro; so khớp từ (align) đã chạy thử",
+      "gaps": "Không chấm phát âm theo âm vị (ghi rõ giới hạn); chưa thử micro thật"
+    },
+    {
+      "n": 10,
+      "title": "Intelligent Microphone Controller",
+      "priority": "P0",
+      "status": "IMPLEMENTED",
+      "evidence": "early.js điều phối mọi SpeechRecognition của game, dừng nhận diện khi NPC nói; mic.js state machine IDLE→…→NPC_SPEAKING, phát hiện khoảng lặng, xem lại/sửa, chống gửi trùng, xử lý lỗi quyền/thiết bị, dừng khi đóng hội thoại; trạng thái 'NPC đang nói (micro tạm dừng)' quan sát được trong trình duyệt",
+      "gaps": "Chưa thử với micro thật và trên nhiều trình duyệt (Web Speech API phụ thuộc Chrome/Edge)"
+    },
+    {
+      "n": 11,
+      "title": "Speech Recognition Error Detection",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "Loại lỗi 'asr', nút 'Máy nghe sai' (E13), không trừ điểm lượt có lỗi nhận diện chưa xác nhận; test ngữ pháp nhóm asr PASS; nghe lại chỉ khi bật ghi âm tạm (không lưu)",
+      "gaps": "Không đánh giá phát âm âm vị"
+    },
+    {
+      "n": 12,
+      "title": "Dynamic Branching Dialogue",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "Mục tiêu theo nhóm ý định (nhiều cách nói đúng), gợi ý khi 'I don't know', thẻ sửa lỗi + thử lại; chạy thử SC-ET-01 hoàn thành qua 3 lượt",
+      "gaps": "—"
+    },
+    {
+      "n": 13,
+      "title": "Speaking Confidence Mode",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "Thời gian chờ dài hơn, câu ngắn hơn, giọng chậm hơn, thử lại không giới hạn, tắt điểm, gợi ý nhẹ",
+      "gaps": "Chưa có đánh giá với học sinh thiếu tự tin"
+    },
+    {
+      "n": 14,
+      "title": "Dynamic Learning Missions",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "curriculum.json cho 9 bản đồ hiện có (English Town, Minerals Town, 70 Years, Art District, Forgotten Valley, Tech-Co, Old Oriaris, Wish Valley, Vocalt) + trang Mục tiêu theo bản đồ",
+      "gaps": "Trang Mục tiêu theo bản đồ đã gỡ ở V114.1; mục tiêu bản đồ vẫn dùng trong Lộ trình và Tình huống"
+    },
+    {
+      "n": 15,
+      "title": "Multi-Level Quest System",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "5 mức hỗ trợ L1–L5 mỗi tình huống; phân biệt hoàn thành độc lập/có hỗ trợ (chạy thử: mức L3 → 'có hỗ trợ')",
+      "gaps": "—"
+    },
+    {
+      "n": 16,
+      "title": "Real-life English Simulator (≥50)",
+      "priority": "P2",
+      "status": "TESTED",
+      "evidence": "55 nhóm tình huống, 16 chủ đề, đủ mục tiêu/trình độ/NPC/điều kiện/rubric/câu ngoại tuyến; mọi câu mẫu hoàn thành được mục tiêu (kiểm tra tự động)",
+      "gaps": "—"
+    },
+    {
+      "n": 17,
+      "title": "Mistake-Based Quest Generator",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "mistakes.js chọn tình huống theo nhóm lỗi thường gặp 30 ngày, không gợi ý lại cùng nhóm trong 24 giờ",
+      "gaps": "Chưa có test riêng"
+    },
+    {
+      "n": 18,
+      "title": "Smart Vocabulary Memory",
+      "priority": "P2",
+      "status": "IMPLEMENTED",
+      "evidence": "SM-2, lưu nghĩa ngữ cảnh/từ loại/ví dụ/kết hợp/lỗi hay gặp/lịch sử; từ đến hạn được đưa vào ngữ cảnh NPC; dùng từ trong hội thoại được tính là ôn",
+      "gaps": "Không có phiên âm (chưa có nguồn đáng tin cậy)"
+    },
+    {
+      "n": 19,
+      "title": "Age-Appropriate AI",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Chính sách an toàn ở system prompt máy chủ + lọc đầu vào/đầu ra; câu hỏi sức khoẻ/lịch sử/an toàn được phép (10 ca legit_sensitive PASS)",
+      "gaps": "Không tuyên bố an toàn tuyệt đối"
+    },
+    {
+      "n": 20,
+      "title": "Input Safety Filter",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "allow/caution/block, ẩn PII trước khi gửi; 45 ca đầu vào PASS; API safety_block/pii PASS",
+      "gaps": "Luật mở rộng dựa trên bộ test; cần cập nhật theo dữ liệu thật"
+    },
+    {
+      "n": 21,
+      "title": "Output Safety Filter",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Lọc mọi trường hiển thị/đọc/ghi log; 25 ca đầu ra PASS; API output_block PASS; trình duyệt lọc lại lần nữa",
+      "gaps": "—"
+    },
+    {
+      "n": 22,
+      "title": "Prompt Injection Defense",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Tách dữ liệu bằng thẻ, chặn injection trước khi gọi AI, Game State Validator quyết định nhiệm vụ; API injection PASS; khoá chỉ ở máy chủ",
+      "gaps": "—"
+    },
+    {
+      "n": 23,
+      "title": "NPC Role Boundary",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Chặn NPC đòi giữ bí mật, tạo phụ thuộc, lãng mạn, hỏi thông tin cá nhân; phát hiện phá vai (E02)",
+      "gaps": "—"
+    },
+    {
+      "n": 24,
+      "title": "Anti-Bullying Response",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Bắt nạt → phản hồi bình tĩnh tại chỗ, không gọi AI; NPC xúc phạm học sinh bị chặn",
+      "gaps": "—"
+    },
+    {
+      "n": 25,
+      "title": "Personal Data Protection",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Mã ẩn danh, không lưu âm thanh, ẩn PII trong log/khảo sát (chạy thử: số điện thoại → [phone]), xem/xuất/xoá dữ liệu, đồng ý 3 bên trước khi ghi dữ liệu nghiên cứu",
+      "gaps": "Đồng ý được ghi nhận bằng xác nhận trên máy, không thay thế quy trình pháp lý của nhà trường"
+    },
+    {
+      "n": 26,
+      "title": "Safe Conversation Recovery",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Câu nguy hiểm → câu an toàn ngắn + chuyển hướng; game tiếp tục (chạy thử trong trình duyệt)",
+      "gaps": "—"
+    },
+    {
+      "n": 27,
+      "title": "Safety Event Log",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "Mã sự kiện, loại, thời điểm, phiên bản, trạng thái; không lưu nội dung nhạy cảm (chạy thử)",
+      "gaps": "—"
+    },
+    {
+      "n": 28,
+      "title": "Teacher Review Queue",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "Trang hàng đợi có PIN, trạng thái, phân loại E-code, ghi chú, xác nhận xử lý",
+      "gaps": "PIN chỉ bảo vệ trên máy dùng chung"
+    },
+    {
+      "n": 29,
+      "title": "Student Playtest Mode",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "Mã phiên, mã HS ẩn danh, trình độ, bản đồ, bộ nhiệm vụ, nhập liệu, chọn phiên bản V113/V114, điều kiện, tạm dừng/kết thúc, rút khỏi nghiên cứu, khảo sát cuối phiên; chạy thử trọn quy trình",
+      "gaps": "—"
+    },
+    {
+      "n": 30,
+      "title": "Automatic Session Logger",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "Đủ các trường yêu cầu; IndexedDB, hàng đợi ghi bất đồng bộ theo lô, sao lưu hàng đợi vào localStorage để khôi phục; chạy thử ghi 8 sự kiện",
+      "gaps": "Chưa có test tự động mô phỏng trình duyệt đóng đột ngột"
+    },
+    {
+      "n": 31,
+      "title": "AI Error Classification Engine (E01–E20)",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "lqe-errors.js; validator, test và báo cáo dùng chung mã; mức độ, trạng thái, minh chứng, kiểm thử lại",
+      "gaps": "—"
+    },
+    {
+      "n": 32,
+      "title": "AI Regression Testing Framework (≥500)",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "582 test (100 ngữ pháp, 80 ngữ cảnh, 70 ý định, 130 Word Helper, 70 an toàn, 52 độ khó, 40 nhiều lượt, 40 API); mock: 582/582 PASS; held-out v1 55/55 (đã dùng để chỉnh); bộ độc lập v2 75 ca: 59/75; chế độ live có xác nhận và giới hạn ngân sách; V114.1: Trung tâm kiểm thử trong game đã gỡ, chạy bằng npm run regression",
+      "gaps": "Live: NOT RUN (chưa có API key); 582/582 là trên bộ phát triển đã dùng để chỉnh luật"
+    },
+    {
+      "n": 33,
+      "title": "Before & After Comparison Engine",
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "evidence": "So sánh V113/V114 trên cùng tiêu chí từ phiên thật (phiên bản chọn trong Playtest) và từ bộ kiểm thử; hiển thị mẫu số, dữ liệu thiếu",
+      "gaps": "Chưa có dữ liệu học sinh thật; chỉ có so sánh mock lớp xử lý phản hồi"
+    },
+    {
+      "n": 34,
+      "title": "Automatic Evidence Export",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "CSV (BOM UTF-8), JSON, XLSX, DOCX, PDF tạo trong trình duyệt; XLSX/DOCX mở được bằng Excel/Word thật; PDF kiểm tra cấu trúc xref",
+      "gaps": "PDF là ảnh trang (để hiển thị đúng tiếng Việt), không chọn được chữ"
+    },
+    {
+      "n": 35,
+      "title": "Experimental Study Manager",
+      "priority": "P1",
+      "status": "REMOVED",
+      "evidence": "Trang Quản lý nghiên cứu đã gỡ ở V114.1 theo yêu cầu; mã nghiên cứu/nhóm vẫn nhập được trong Trung tâm thử nghiệm",
+      "gaps": ""
+    },
+    {
+      "n": 36,
+      "title": "Integrated Student Feedback Survey",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "10 câu Likert + 3 câu mở, bỏ qua được, không gắn phần thưởng; lưu ẩn danh, PII bị ẩn (chạy thử)",
+      "gaps": "—"
+    },
+    {
+      "n": 37,
+      "title": "Research KPI Dashboard",
+      "priority": "P1",
+      "status": "TESTED",
+      "evidence": "Đủ chỉ số yêu cầu, công thức + tử số/mẫu số, không tính lượt chưa đánh giá; trung vị/P95/P99; chạy thử với dữ liệu phiên thật trong trình duyệt",
+      "gaps": "—"
+    },
+    {
+      "n": 38,
+      "title": "AI Teacher Dashboard",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "PIN giáo viên (băm SHA-256), số liệu tổng hợp, kỹ năng cần hỗ trợ, lỗi phổ biến, nhập gói dữ liệu từ máy học sinh, không xếp hạng công khai",
+      "gaps": "Không có máy chủ tài khoản; dữ liệu lớp gom bằng tệp xuất/nhập"
+    },
+    {
+      "n": 39,
+      "title": "Personalized Learning Path",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "path.js tính lại từ hồ sơ, sổ lỗi, từ cần ôn, tình huống đã xong",
+      "gaps": "—"
+    },
+    {
+      "n": 40,
+      "title": "Contextual Word Helper 2.0",
+      "priority": "P0",
+      "status": "TESTED",
+      "evidence": "/api/v114/word (nghĩa theo câu trước, nghĩa khác, từ loại, ví dụ, kết hợp, sắc thái, lỗi hay gặp, lưu từ); nhấp đúp từ trong lời NPC; ngoại tuyến: từ điển 417 mục, nhận diện từ loại + cụm cố định; 130/130 bộ phát triển, bộ độc lập v2 47/50",
+      "gaps": "Độ chính xác Claude thật chưa đo; ngoại tuyến vẫn sai một số cách dùng"
+    },
+    {
+      "n": 41,
+      "title": "Smart NPC Learning Memory",
+      "priority": "P3",
+      "status": "PARTIAL",
+      "evidence": "NPC nhận mục tiêu học tập, kỹ năng yếu, từ cần ôn và bộ nhớ V113 (có thể tắt; tắt trong phiên thử nghiệm)",
+      "gaps": "Chưa có kho nhớ học tập riêng theo từng NPC (ví dụ 'đang luyện thì quá khứ' gắn với NPC cụ thể)"
+    },
+    {
+      "n": 42,
+      "title": "Adaptive Hint System",
+      "priority": "P3",
+      "status": "TESTED",
+      "evidence": "5 mức gợi ý, chỉ tăng khi học sinh yêu cầu hoặc nói 'I don't know'; số gợi ý dùng để phân biệt độc lập/có hỗ trợ",
+      "gaps": "—"
+    },
+    {
+      "n": 43,
+      "title": "Multi-NPC Conversation",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "2–4 NPC thật của bản đồ, /api/v114/multi kiểm định từng câu (danh tính, lặp, an toàn), không nói 2 lượt liên tiếp; gọi thử qua máy chủ mock",
+      "gaps": "Chưa có test tự động"
+    },
+    {
+      "n": 44,
+      "title": "Learning Replay",
+      "priority": "P3",
+      "status": "REMOVED",
+      "evidence": "Trang Xem lại hội thoại đã gỡ ở V114.1 theo yêu cầu (V113 cũng ẩn Replay talks)",
+      "gaps": ""
+    },
+    {
+      "n": 45,
+      "title": "AI Mistake Notebook",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "Tự ghi lỗi (trừ lỗi nhận diện), nhóm theo loại/tần suất/thời gian, đánh dấu đã hiểu/ôn lại/xoá",
+      "gaps": "—"
+    },
+    {
+      "n": 46,
+      "title": "Weekly Learning Review",
+      "priority": "P3",
+      "status": "REMOVED",
+      "evidence": "Trang Tổng kết tuần đã gỡ ở V114.1 theo yêu cầu",
+      "gaps": ""
+    },
+    {
+      "n": 47,
+      "title": "Scenario Generator",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "Sinh tình huống từ toà nhà/NPC thật đang tải + mục tiêu bản đồ; kiểm tra NPC, địa điểm, khả năng hoàn thành, an toàn, trình độ trước khi thêm",
+      "gaps": "Chỉ có 5 mẫu chủ đề; chưa có test tự động"
+    },
+    {
+      "n": 48,
+      "title": "Accessible Learning Mode",
+      "priority": "P3",
+      "status": "IMPLEMENTED",
+      "evidence": "Cỡ chữ, phụ đề mọi lời NPC, tốc độ giọng, tương phản, giảm chuyển động, bàn phím (phím Y, Esc, Tab), ưu tiên nhập liệu, thời gian chờ linh hoạt",
+      "gaps": "Chưa kiểm định với trình đọc màn hình"
+    },
+    {
+      "n": 49,
+      "title": "Offline Learning Recovery",
+      "priority": "P3",
+      "status": "TESTED",
+      "evidence": "Mất AI → hội thoại soạn sẵn + câu tình huống ngoại tuyến + từ điển, ghi rõ 'không phải AI'; kiểm tra lại kết nối với backoff 5s→120s; 40 ca lỗi API PASS",
+      "gaps": "—"
+    },
+    {
+      "n": 50,
+      "title": "Version Quality Gate",
+      "priority": "P3",
+      "status": "REMOVED",
+      "evidence": "Trang Nghiệm thu trong game đã gỡ ở V114.1; bảng này vẫn có ở docs/PROGRESS_50.md",
+      "gaps": ""
+    }
+  ]
+}

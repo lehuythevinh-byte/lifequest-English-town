@@ -1,0 +1,22 @@
+{
+  "name": "lifequest-v114-adaptive-education",
+  "version": "114.0.0",
+  "private": true,
+  "description": "LifeQuest V114 – Adaptive Education & AI Research Engine (Claude Haiku 4.5 backend)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node v114/build.cjs",
+    "start": "node server_v114.cjs",
+    "test": "node --test tests/unit.test.cjs",
+    "regression": "node tests/run-regression.cjs",
+    "verify": "node scripts/verify_sha256.cjs",
+    "test:admin": "node tests/admin.test.cjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "pg": "8.23.1"
+  }
+}
