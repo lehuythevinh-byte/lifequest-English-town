@@ -7,7 +7,8 @@ const path = require('node:path');
 const { createApp, loadEnv, VERSION } = require('./v114/server/app.cjs');
 loadEnv(path.join(__dirname, '.env'));
 if (!fs.existsSync(path.join(__dirname, 'dist', 'index.html')) || process.argv.includes('--rebuild')) {
-  try { require('./v114/build.cjs').main(); } catch (e) { console.error('Build failed:', e.message); process.exit(1); }
+  const result = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, 'v114', 'build.cjs')], { stdio: 'inherit' });
+  if (result.error || result.status !== 0) { console.error('Build failed:', result.error || result.signal || result.status); process.exit(1); }
 }
 const host = process.env.HOST || '0.0.0.0';
 const port = +process.env.PORT || 10000;

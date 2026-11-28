@@ -9,7 +9,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const zlib = require('node:zlib');
+const low = require('./low-memory-build.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const EXPECTED = 'd953bb388d353d8a9a6ea8f43b7ad9b9bb453e102a8768f5a42b4753ab75a569';
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
@@ -43,12 +43,13 @@ function verifyParts() {
   const dir = path.join(ROOT, 'v113', 'parts');
   const parts = fs.readdirSync(dir).filter((f) => /^part-\d{3}\.bin$/.test(f)).sort();
   if (parts.length !== 10) throw new Error(`Expected 10 original parts, found ${parts.length}`);
-  const h = crypto.createHash('sha256'); const bufs = [];
-  for (const f of parts) { const b = fs.readFileSync(path.join(dir, f)); h.update(b); bufs.push(b); }
+  const h = crypto.createHash('sha256');
+  const paths = parts.map(f => path.join(dir, f));
+  for (const p of paths) low.digest(p, h);
   const got = h.digest('hex');
   if (got !== EXPECTED) throw new Error(`V113 SHA-256 mismatch: ${got}`);
   log('V113 base verified', EXPECTED);
-  return bufs;
+  return paths;
 }
 function replaceOnce(s, from, to, label, region) {
   const hay = region ? s.slice(0, region) : s;
@@ -74,36 +75,6 @@ function buildEngine(files) {
   return { js: js.replace(/<\/script/gi, '<\\/script'), css, early: early.replace(/<\/script/gi, '<\\/script'), json };
 }
 
-function main() {
-  const check = process.argv.includes('--check');
-  const bufs = verifyParts();
-  if (check) { log('check only: inputs OK'); return; }
-  // same rule as build.py: each original snippet must occur exactly once inside its own part
-  const view = bufs.map((b) => b.toString('latin1'));
-  for (const [a, b] of V113_PATCHES) view[0] = replaceOnce(view[0], latin(a), latin(b), 'v113:' + a.slice(0, 40));
-  let nPart = 0;
-  for (const [idx, list] of Object.entries(V113.parts)) { const i = +idx; if (!view[i]) throw new Error(`build.py patches part ${i}, which does not exist`); for (const [a, b] of list) { view[i] = replaceOnce(view[i], latin(a), latin(b), `v113 part ${i}:` + a.slice(0, 40)); nPart++; } }
-  log('V113 frontend patches applied (from v113/build.py):', V113_PATCHES.length, '+', nPart, 'in later parts');
-  let s = view.join('');
-  const v113Only = process.argv.includes('--v113'); // rollback build: V113 + Claude patches, no V114 engine
-  const files = []; let eng = null;
-  if (!v113Only) { for (const [label, a, b] of V114_HOOKS) s = replaceOnce(s, a, b, 'v114:' + label); log('V114 hook points applied:', V114_HOOKS.length); eng = buildEngine(files); }
-  else log('ROLLBACK build: V113 only (no V114 engine)');
-  if (eng) {
-  const earlyTag = latin(`<script id="lqe-early">${eng.early}</script>`);
-  // /api/config.js (server, see v114/server/admin.cjs) must run before the game's own config script
-  s = replaceOnce(s, '<head>', '<head><script src="/api/config.js"></script>' + earlyTag, 'early');
-  const tail = latin(`\n<style id="lqe-style">${eng.css}</style>\n<script type="application/json" id="lqe-data">${eng.json}</script>\n<script id="lqe-engine">${eng.js}</script>\n`);
-  const end = s.lastIndexOf('</body>'); if (end < 0) throw new Error('</body> not found');
-  s = s.slice(0, end) + tail + s.slice(end);
-  }
-  const out = Buffer.from(s, 'latin1');
-  const dist = path.join(ROOT, 'dist'); fs.mkdirSync(dist, { recursive: true });
-  const tmp = path.join(dist, 'index.html.tmp'); fs.writeFileSync(tmp, out); try { fs.renameSync(tmp, path.join(dist, 'index.html')); } catch (e) { fs.copyFileSync(tmp, path.join(dist, 'index.html')); fs.unlinkSync(tmp); }
-  const gz = zlib.gzipSync(out, { level: 6 }); fs.writeFileSync(path.join(dist, 'index.html.gz'), gz);
-  const manifest = { version: 'V114.0', builtAt: new Date().toISOString(), base: { sha256: EXPECTED, bytes: bufs.reduce((a, b) => a + b.length, 0) }, v113Patches: V113_PATCHES.length, v114Hooks: V114_HOOKS.map((h) => h[0]), injected: files, output: { file: 'dist/index.html', bytes: out.length, sha256: sha(out) }, gzip: { file: 'dist/index.html.gz', bytes: gz.length, sha256: sha(gz) }, engineBytes: eng ? Buffer.byteLength(eng.js) + Buffer.byteLength(eng.css) + Buffer.byteLength(eng.json) + Buffer.byteLength(eng.early) : 0, variant: eng ? 'V114' : 'V113-rollback' };
-  fs.writeFileSync(path.join(dist, 'build-manifest.json'), JSON.stringify(manifest, null, 2));
-  log(`dist/index.html ${(out.length / 1048576).toFixed(1)} MB · engine ${(manifest.engineBytes / 1024).toFixed(0)} KB · sha256 ${manifest.output.sha256}`);
-}
-if (require.main === module) { try { main(); } catch (e) { console.error('[build] FAILED:', e.message); process.exit(1); } }
+async function main() { return low.build({ROOT,EXPECTED,V113,V113_PATCHES,V114_HOOKS,verifyParts,replaceOnce,latin,buildEngine,log}); }
+if (require.main === module) main().catch(e => { console.error('[build] FAILED:', e.message); process.exitCode = 1; });
 module.exports = { main, verifyParts, V114_HOOKS, V113_PATCHES, EXPECTED, CLIENT, SHARED, DATA };
