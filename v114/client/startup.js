@@ -1,6 +1,6 @@
 /* LifeQuest V114 · startup order (runs in <head>, appended to early.js by v114/build.cjs).
- * Order: title screen → login → character (name + appearance) → intro ("The City That Grew" origin film, then the
- * arrival-train story) → placement test → tutorial → play.
+ * Order: title screen → login → character → arrival-train story → placement test → tutorial → play.
+ * The City That Grew origin film is disabled in the V114 build.
  * The V113 modules start these screens from independent timers, so the order used to be a race: the placement test
  * could open on top of the login, and when the train story won the race it paused the scene and the origin film was
  * lost for good. Nothing in V113 is edited: public functions are wrapped before the game loader runs (this
@@ -16,7 +16,6 @@
   'use strict';
   if (window.__LQ114Startup) return;
   const S = (window.__LQ114Startup = { phase: 'boot', log: [] });
-  const FILM_START_MS = 10000; // the origin film is skipped if it has not started by then
 
   // device: same guess as the V113 picker's "recommended" answer, stored before that module reads it
   try {
@@ -31,7 +30,7 @@
 
   const scene = () => (typeof window.__lifequestGetScene === 'function' ? window.__lifequestGetScene() : null);
   const shown = (el) => !!el && !el.hidden; // #lq-cc and #lq112-panel both toggle the hidden attribute (cheap: this runs every frame while onboarding)
-  let filmDueSince = 0, finished = false, gameStarted = false;
+  let finished = false, gameStarted = false;
 
   // Current onboarding phase, computed from game state (synchronous, so the wrapped checks never lag behind).
   function phase() {
@@ -44,13 +43,7 @@
     if (t && (t.done || t.intro === 'old')) return 'done';
     const C = window.LQCreatorUI;
     if ((C && C.hasLook && !C.hasLook()) || shown(document.getElementById('lq-cc'))) return 'character';
-    if (!t || !t.intro) {
-      const O = window.LQOrigins;
-      if (O && O.isPlaying && O.isPlaying(s)) return 'film';
-      const seen = !!(O && O.seen && O.seen(s, 'english-town'));
-      if (!seen && O) { filmDueSince ||= Date.now(); if (Date.now() - filmDueSince < FILM_START_MS) return 'film'; }
-      return 'intro';
-    }
+    if (!t || !t.intro) return 'intro';
     const P = window.LQ112;
     if (P && P.settings && !P.settings().placed) return 'test';
     return shown(document.getElementById('lq112-panel')) ? 'test' : 'done';
@@ -65,7 +58,7 @@
       D.ask = async function () { const r = await ask0.apply(D, arguments); S.log.push('login'); await A.start(); if (!A.getUser?.() || A.getUser().is_anonymous) throw new Error('A verified account is required.'); gameStarted = true; return r; };
     } else gameStarted = true;
     const C = window.LQ1126Intro;
-    if (C && typeof C.isPlaying === 'function') { const c0 = C.isPlaying; C.isPlaying = function () { if (c0.apply(C, arguments)) return true; const p = phase(); return p === 'film' || p === 'test'; }; }
+    if (C && typeof C.isPlaying === 'function') { const c0 = C.isPlaying; C.isPlaying = function () { if (c0.apply(C, arguments)) return true; const p = phase(); return p === 'test'; }; }
     const I = window.LQIntro;
     if (I && typeof I.isPlaying === 'function') { const i0 = I.isPlaying; I.isPlaying = function () { return i0.apply(I, arguments) || phase() === 'intro'; }; }
   }

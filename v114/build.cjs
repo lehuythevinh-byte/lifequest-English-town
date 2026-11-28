@@ -21,6 +21,8 @@ const V113 = require('./v113-patches.cjs').load(path.join(ROOT, 'v113', 'build.p
 const V113_PATCHES = V113.part0;
 // V114 hook points inside the existing game. Each is a small, guarded call: if the V114 engine is absent the game behaves exactly as V113.
 const V114_HOOKS = [
+  ["disable-city-origin-film", "const INTRO_ENABLED_MAPS = new Set(['english-town']);", "const INTRO_ENABLED_MAPS = new Set();"],
+  ["hide-city-origin-journal", "function renderOriginJournal(root,store){\n if(!root||!store)return;", "function renderOriginJournal(root,store){\n if(!root||!store||INTRO_ENABLED_MAPS.size===0)return;"],
   ["auth-signout-flag", Buffer.from("  let client = null,\n    user = null,", 'utf8').toString('latin1'), Buffer.from("  let signingOut = false;\n  let client = null,\n    user = null,", 'utf8').toString('latin1')],
   ["auth-signout-explicit", Buffer.from("      await client.auth.signOut();\n    } catch (e) {\n      console.warn(e);\n    }\n    applySnapshot({});", 'utf8').toString('latin1'), Buffer.from("      signingOut = true;\n      const result = await client.auth.signOut();\n      if (result.error) throw result.error;\n    } catch (e) {\n      signingOut = false;\n      console.warn(e);\n      alert('Sign out failed. Your local progress has been kept. Please try again.');\n      return;\n    }\n    applySnapshot({});", 'utf8').toString('latin1')],
   ["auth-session-loss", Buffer.from("      if (evt === 'SIGNED_OUT') user = null;", 'utf8').toString('latin1'), Buffer.from("      if (evt === 'SIGNED_OUT') {\n        const wasSignedIn = !!user;\n        user = null;\n        if (wasSignedIn && !signingOut) hardReload();\n      }", 'utf8').toString('latin1')],
