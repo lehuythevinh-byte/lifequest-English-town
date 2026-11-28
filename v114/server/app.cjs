@@ -47,7 +47,7 @@ function createApp(opts = {}) {
     budget.record(res.usage);
     return res;
   };
-  const status = () => ({ ok: true, version: VERSION, provider: 'anthropic', model: MODEL, sdk: sdkAvailable(), claude_configured: !!apiKey, public_ai_enabled: enabledFlag, ai_ready: aiReady(), access_code_required: !!accessCode, circuit: breaker.snapshot(), queue: queue.snapshot(), budget: budget.snapshot(), stats: stats.snapshot(), dedupeHits: dedupe.hits, ai_requests_today: budget.snapshot().requests, ai_daily_limit: budget.maxRequestsPerDay, database: admin ? admin.mode : 'off', cloud_accounts_enabled: !!(admin && admin.publicConfig.cloudAccountsEnabled) }); // last two: same fields as v113/server.py
+  const status = () => ({ ok: true, version: VERSION, provider: 'anthropic', model: MODEL, sdk: sdkAvailable(), claude_configured: !!apiKey, public_ai_enabled: enabledFlag, ai_ready: aiReady(), access_code_required: !!accessCode, circuit: breaker.snapshot(), queue: queue.snapshot(), budget: budget.snapshot(), stats: stats.snapshot(), dedupeHits: dedupe.hits, ai_requests_today: budget.snapshot().requests, ai_daily_limit: budget.maxRequestsPerDay, database: admin ? admin.mode : 'off', cloud_accounts_enabled: !!(admin && admin.publicConfig.cloudAccountsEnabled), cloud_saves_ready: !!admin?.cloudSavesReady }); // last two: same fields as v113/server.py
 
   function send(res, code, payload, head = false) {
     const b = Buffer.from(JSON.stringify(payload));

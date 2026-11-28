@@ -65,6 +65,13 @@
 
     <div id="ownerArea" hidden>
       <section class="card">
+        <h2>Người chơi &amp; lưu tiến trình đám mây</h2>
+        <p class="muted">Thống kê tổng hợp từ Supabase; không hiển thị email, nội dung hội thoại hoặc dữ liệu cá nhân. Số lượt đăng nhập gần đây không phải số người đang online.</p>
+        <button id="reloadCloud" type="button">Làm mới thống kê</button>
+        <div id="cloudMsg" class="msg" role="status"></div>
+        <table><tbody id="cloudCounts"></tbody></table>
+      </section>
+      <section class="card">
         <h2>Tài khoản quản trị</h2>
         <table><thead><tr><th>Tên đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Tạo lúc</th><th></th></tr></thead><tbody id="accounts"></tbody></table>
         <form id="newForm" class="row" style="margin-top:14px">
@@ -95,7 +102,21 @@
     return data;
   }
   const cell = (text) => { const td = document.createElement('td'); td.textContent = text == null ? '' : String(text); return td; };
+  async function loadCloud() {
+    $('cloudCounts').replaceChildren();
+    try {
+      const v = await api('/api/admin/cloud-overview');
+      if (!v.ready) { say($('cloudMsg'), 'Chưa xác minh Cloud Save: ' + v.reason); return; }
+      say($('cloudMsg'), 'Đã đọc dữ liệu thật từ PostgreSQL.', true);
+      const c = v.counts;
+      for (const [k,val] of [['Tổng tài khoản',c.players],['Tài khoản đã xác nhận',c.confirmed],['Đăng nhập trong 24 giờ',c.signed_in_24h],['Tài khoản có bản lưu',c.saves],['Bản lưu cập nhật trong 24 giờ',c.saves_24h],['Lần lưu gần nhất',c.last_save_at ? new Date(c.last_save_at).toLocaleString('vi-VN') : 'Chưa có']]) {
+        const tr=document.createElement('tr'); tr.append(cell(k),cell(val)); $('cloudCounts').append(tr);
+      }
+    } catch (e) { say($('cloudMsg'), e.message); }
+  }
+  $('reloadCloud').onclick = loadCloud;
   async function loadOwner() {
+    await loadCloud();
     const [{ accounts }, { events }] = await Promise.all([api('/api/admin/accounts'), api('/api/admin/audit')]);
     const tb = $('accounts'); tb.replaceChildren();
     for (const a of accounts) {

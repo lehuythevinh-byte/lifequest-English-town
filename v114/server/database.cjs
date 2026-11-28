@@ -65,6 +65,7 @@ async function openDatabase({ env = process.env, root }) {
   };
 
   if (pool) {
+    try {
     await pool.query(`
       CREATE SCHEMA IF NOT EXISTS lifequest_admin;
       REVOKE ALL ON SCHEMA lifequest_admin FROM PUBLIC, anon, authenticated;
@@ -95,6 +96,7 @@ async function openDatabase({ env = process.env, root }) {
       );
     `);
     await pool.query('SELECT 1'); // verify the connection before accepting traffic
+    } catch (e) { await pool.end().catch(() => {}); throw e; }
   } else {
     sqlite.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
       CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN('owner','admin')), active INTEGER NOT NULL DEFAULT 1 CHECK(active IN(0,1)), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);

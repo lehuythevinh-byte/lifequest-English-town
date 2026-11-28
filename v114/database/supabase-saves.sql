@@ -46,3 +46,11 @@ using ((select auth.uid()) = user_id)
 with check ((select auth.uid()) = user_id);
 
 -- No DELETE grant or policy: deleting a cloud save is not exposed by this game build.
+
+-- Restrictive guard applies even if a pre-existing permissive policy is broader.
+-- Does not change player records or remove unrelated policies.
+drop policy if exists lifequest_saves_owner_guard on public.saves;
+create policy lifequest_saves_owner_guard on public.saves
+as restrictive for all to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);

@@ -10,6 +10,7 @@ const path = require('node:path');
 const { randomBytes, createHash, scrypt, timingSafeEqual } = require('node:crypto');
 const { promisify } = require('node:util');
 const { openDatabase } = require('./database.cjs');
+const cloudDb = require('./cloud.cjs');
 const scryptAsync = promisify(scrypt);
 const SCRYPT = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
@@ -82,6 +83,14 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
       if (db) { try { await db.close(); } catch {} db = null; }
     }
   }
+  let cloud = { ready: false, reason: 'not_configured' };
+  try {
+    cloud = await cloudDb.prepareCloud(db, env, sb.config, root);
+    if (cloud.ready) log('Cloud save schema ready (Supabase RLS enabled)');
+  } catch (e) {
+    cloud = { ready: false, reason: 'migration_failed' };
+    log('Cloud save migration failed:', e.code || e.name || 'unknown');
+  }
   delete env.LQ_OWNER_PASSWORD; // not kept in memory after start-up
 
   const now = () => Date.now();
@@ -138,6 +147,7 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
       } finally { busy--; }
     }
     if (user.role !== 'owner') return err(res, 403, 'Chỉ chủ sở hữu có quyền quản lý tài khoản.');
+    if (p === '/api/admin/cloud-overview' && method === 'GET') return json(res, 200, { ok: true, ...(await cloudDb.overview(db, cloud)) });
     if (p === '/api/admin/accounts' && method === 'GET') return json(res, 200, { ok: true, accounts: (await db.many(`SELECT id,username,role,active,created_at FROM ${T.accounts} ORDER BY id`)).map(safeUser) });
     if (p === '/api/admin/audit' && method === 'GET') return json(res, 200, { ok: true, events: await db.many(`SELECT a.event,a.target,a.created_at,b.username AS actor FROM ${T.audit} a LEFT JOIN ${T.accounts} b ON b.id=a.actor_id ORDER BY a.id DESC LIMIT 100`) });
     if (p === '/api/admin/accounts' && method === 'POST') {
@@ -189,6 +199,6 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
   }
   async function ping() { if (!db) return false; try { await db.one('SELECT 1 AS ok'); return true; } catch { return false; } }
 
-  return { handle, resetOwner, ping, close: async () => { if (db) await db.close(); }, get mode() { return state.mode; }, get error() { return state.error; }, publicConfig: sb.config };
+  return { handle, resetOwner, ping, close: async () => { if (db) await db.close(); }, get mode() { return state.mode; }, get error() { return state.error; }, publicConfig: sb.config, get cloudSavesReady() { return cloud.ready; } };
 }
 module.exports = { createAdmin, publicSupabaseConfig };
