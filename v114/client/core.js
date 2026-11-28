@@ -72,7 +72,8 @@
   L.mapName = (key) => L.data('curriculum')?.maps?.[key]?.name || key;
   // ---- page registry (rendered by ui.js) ----
   L.pages = [];
-  L.page = (def) => { L.pages.push(def); return def; };
+  // Public learning hub: research and teacher pages are deliberately not registered.
+  L.page = (def) => { if (def?.group === 'learn' && !def.locked) L.pages.push(def); return def; };
   L.toast = (msg, kind = 'info', ms = 3200) => {
     let host = document.getElementById('lqe-toasts'); if (!host) { host = L.h('div', { id: 'lqe-toasts', 'aria-live': 'polite' }); document.body.append(host); }
     const t = L.h('div', { class: `lqe-toast lqe-${kind}`, role: kind === 'error' ? 'alert' : 'status' }, msg); host.append(t);

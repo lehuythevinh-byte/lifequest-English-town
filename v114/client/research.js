@@ -19,7 +19,8 @@
     end(reason = 'completed') { if (!cur) return null; if (cur.status === 'paused') R.resume(); L.Log.event('session_end', { reason, activeSec: Math.round((Date.now() - cur.startedAt - cur.pausedMs) / 1000) }); cur.status = 'ended'; cur.endedAt = Date.now(); cur.endReason = reason; persist(); const ended = cur; cur = null; localStorage.removeItem('lqe-research'); L.emit('research', null); return ended; },
     withdraw() { if (!cur) return; const id = cur.id; R.end('withdrawn'); L.Store.all('events', { index: 'sessionId', value: id }).then((rows) => Promise.all(rows.map((r) => L.Store.del('events', r.id)))).then(() => L.toast('Đã rút khỏi nghiên cứu và xoá dữ liệu của phiên này.', 'ok')); },
   };
-  if (cur && cur.status === 'running') setTimeout(() => L.toast(`🔬 Phiên thử nghiệm ${cur.id} vẫn đang chạy (khôi phục sau khi tải lại trang).`, 'info', 6000), 4000);
+  // The public menu no longer supports research sessions. Preserve existing records, stop collection.
+  if (cur && cur.status === 'running') R.pause();
   L.page({ id: 'playtest', group: 'research', icon: '🔬', title: 'Trung tâm thử nghiệm học sinh', render(root) {
     const h = L.h; const maps = L.data('curriculum')?.maps || {};
     root.append(h('p', { class: 'lqe-lead' }, 'Chế độ thử nghiệm nghiên cứu, tách biệt với chơi thường. Chỉ ghi dữ liệu khi có đồng ý. Không tham gia vẫn chơi bình thường. Không nhập họ tên học sinh: dùng mã ẩn danh.'));

@@ -3,8 +3,8 @@
 (function () {
   'use strict';
   const L = window.LQE, h = L.h;
-  const GROUPS = { learn: '🎓 Học tập', research: '🔬 Nghiên cứu', teacher: '🧑‍🏫 Giáo viên' };
-  const ORDER = ['path', 'profile', 'placement', 'speaking', 'scenarios', 'multinpc', 'wordhelper', 'vocab', 'mistakes', 'settings', 'a11y', 'playtest', 'survey', 'dashboard', 'review', 'compare', 'export', 'teacher', 'queue', 'scengen'];
+  const GROUPS = { learn: '🎓 Học tập' };
+  const ORDER = ['path', 'profile', 'placement', 'speaking', 'scenarios', 'multinpc', 'wordhelper', 'vocab', 'mistakes', 'settings', 'a11y'];
   let root = null, current = 'path', lastFocus = null;
   // ---------- charts (canvas, no library) ----------
   const COL = { text: '#e8eef7', muted: '#8fa3bd', grid: 'rgba(160,190,230,.25)', fill: 'rgba(246,206,133,.35)', line: '#f6ce85', bar: '#7fc8b8', gray: '#5d6b80' };
@@ -48,12 +48,12 @@
   function build() {
     root = h('div', { id: 'lqe-hub', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Trung tâm học tập LifeQuest V114', hidden: true });
     const nav = h('nav', { class: 'lqe-nav', 'aria-label': 'Mục' });
-    const pages = ORDER.map((id) => L.pages.find((p) => p.id === id)).filter(Boolean).concat(L.pages.filter((p) => !ORDER.includes(p.id)));
+    const allowed = L.pages.filter(p => p.group === 'learn' && !p.locked);
+    const pages = ORDER.map(id => allowed.find(p => p.id === id)).filter(Boolean).concat(allowed.filter(p => !ORDER.includes(p.id)));
     for (const [g, label] of Object.entries(GROUPS)) { nav.append(h('div', { class: 'lqe-navgroup' }, label)); for (const p of pages.filter((x) => x.group === g)) nav.append(h('button', { type: 'button', 'data-page': p.id, onclick: () => show(p.id) }, `${p.icon} ${p.title}`, p.locked ? h('span', { class: 'lqe-lock', title: 'Cần PIN giáo viên' }, ' 🔒') : null)); }
     const status = h('span', { class: 'lqe-status', id: 'lqe-ai-status' });
-    const research = h('span', { class: 'lqe-research', id: 'lqe-research-flag' });
     const main = h('main', { class: 'lqe-main', tabindex: '-1' });
-    root.append(h('div', { class: 'lqe-panel' }, h('header', null, h('div', null, h('h2', null, '🧠 LifeQuest V114 · Trung tâm học tập'), h('small', null, 'Adaptive Education & AI Research Engine · Claude Haiku 4.5')), status, research, h('button', { type: 'button', class: 'lqe-x', 'aria-label': 'Đóng (Esc)', onclick: close }, '✕')), h('div', { class: 'lqe-body' }, nav, main)));
+    root.append(h('div', { class: 'lqe-panel' }, h('header', null, h('div', null, h('h2', null, '🧠 LifeQuest V114 · Trung tâm học tập'), h('small', null, 'Adaptive Education · Claude Haiku 4.5')), status, h('button', { type: 'button', class: 'lqe-x', 'aria-label': 'Đóng (Esc)', onclick: close }, '✕')), h('div', { class: 'lqe-body' }, nav, main)));
     root.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } if (e.key === 'Tab') trap(e); });
     root.addEventListener('keyup', (e) => e.stopPropagation());
     root.addEventListener('click', (e) => { if (e.target === root) close(); });
@@ -61,22 +61,22 @@
   }
   function trap(e) { const f = [...root.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter((x) => !x.disabled && x.offsetParent); if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
   function show(id) {
-    const p = L.pages.find((x) => x.id === id) || L.pages[0]; current = p.id;
+    const allowed = L.pages.filter(x => x.group === 'learn' && !x.locked);
+    const p = allowed.find(x => x.id === id) || allowed.find(x => x.id === 'path') || allowed[0]; if (!p) return; current = p.id;
     root.querySelectorAll('.lqe-nav button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.page === p.id)));
     const main = root.querySelector('.lqe-main'); main.replaceChildren(h('h2', { class: 'lqe-title' }, `${p.icon} ${p.title}`));
     const body = h('div', { class: 'lqe-page' }); main.append(body);
     const render = () => { try { p.render(body); } catch (e) { console.error(e); body.append(h('div', { class: 'lqe-error' }, 'Không hiển thị được trang này: ' + e.message)); } };
-    if (p.locked && !L.Teacher.unlocked()) L.Teacher.gate(body, render); else render();
+    render();
     main.scrollTop = 0; main.focus({ preventScroll: true });
   }
   function open(id) { if (!root) build(); lastFocus = document.activeElement; root.hidden = false; document.body.classList.add('lqe-open'); show(id || current); L.emit('hub', { open: true }); }
   function close() { if (!root || root.hidden) return; root.hidden = true; document.body.classList.remove('lqe-open'); try { lastFocus?.focus?.(); } catch (_) {} L.emit('hub', { open: false }); }
   function updateStatus() {
     const s = document.getElementById('lqe-ai-status'); if (s) { s.textContent = L.Net.label(); s.dataset.state = L.Net.state; }
-    const r = document.getElementById('lqe-research-flag'); const c = L.Research?.current?.(); if (r) { r.textContent = c ? `🔬 ${c.id} · ${c.studentCode}${c.status === 'paused' ? ' ⏸' : ''}` : ''; r.hidden = !c; }
-    const b = document.getElementById('lqe-hud-btn'); if (b) { b.dataset.state = L.Net.state; b.title = `Trung tâm học tập V114 (phím Y) · ${L.Net.label()}${c ? ' · đang thử nghiệm' : ''}`; b.classList.toggle('lqe-rec', !!c && c.status === 'running'); }
+    const b = document.getElementById('lqe-hud-btn'); if (b) { b.dataset.state = L.Net.state; b.title = `Trung tâm học tập V114 (phím Y) · ${L.Net.label()}`; b.classList.remove('lqe-rec'); }
   }
-  L.on('net', updateStatus); L.on('research', updateStatus);
+  L.on('net', updateStatus);
   L.UI = { open, close, show, refresh: () => root && !root.hidden && show(current), get isOpen() { return !!root && !root.hidden; } };
   function hud() {
     if (document.getElementById('lqe-hud-btn')) return;
