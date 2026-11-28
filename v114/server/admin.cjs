@@ -15,7 +15,13 @@ const scryptAsync = promisify(scrypt);
 const SCRYPT = { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 
 const sha = (v) => createHash('sha256').update(v).digest('hex');
-const username = (v) => (typeof v === 'string' && /^[a-z0-9][a-z0-9_.-]{2,31}$/.test(v) ? v : null);
+// Email is the new login identifier. Legacy names remain valid until the account owner converts them.
+const email = (v) => {
+  if (typeof v !== 'string') return null;
+  const x = v.trim().toLowerCase();
+  return x.length <= 254 && /^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]{1,64}@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/.test(x) && !x.includes('..') ? x : null;
+};
+const username = (v) => email(v) || (typeof v === 'string' && /^[a-z0-9][a-z0-9_.-]{2,31}$/.test(v) ? v : null);
 const passwordOK = (v) => typeof v === 'string' && v.length >= 12 && v.length <= 128;
 async function hash(password) { const salt = randomBytes(16).toString('hex'); const key = await scryptAsync(password, salt, 64, SCRYPT); return `scrypt$${salt}$${key.toString('hex')}`; }
 async function verify(password, encoded) {
@@ -70,11 +76,25 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
       dummy = await hash(randomBytes(32).toString('hex'));
       const owner = await db.one(`SELECT * FROM ${T.accounts} WHERE role='owner'`);
       if (!owner) {
-        const name = username(env.LQ_OWNER_USERNAME || 'vinh'); const pw = env.LQ_OWNER_PASSWORD;
+        const name = env.LQ_OWNER_EMAIL ? email(env.LQ_OWNER_EMAIL) : username(env.LQ_OWNER_USERNAME || 'vinh'); const pw = env.LQ_OWNER_PASSWORD;
         if (!name || !passwordOK(pw)) throw new Error('First start: set LQ_OWNER_USERNAME and LQ_OWNER_PASSWORD (12–128 characters).');
         await db.mutate(`INSERT INTO ${T.accounts}(username,password_hash,role,active,created_at,updated_at) VALUES(?,?, 'owner', TRUE, ?,?)`, [name, await hash(pw), Date.now(), Date.now()]);
         await db.mutate(`INSERT INTO ${T.audit}(actor_id,event,target,created_at) VALUES(?,?,?,?)`, [null, 'owner_created', name, Date.now()]);
-        log('Admin: Owner account initialized:', name);
+        log('Admin: Owner account initialized');
+      } else if (env.LQ_OWNER_EMAIL && !email(owner.username)) {
+        // Explicit server configuration migrates the existing legacy owner, not a new player account.
+        // An already migrated email is never overwritten by a stale environment variable.
+        const target = email(env.LQ_OWNER_EMAIL);
+        if (!target) log('Owner email migration skipped: invalid LQ_OWNER_EMAIL');
+        else if (await db.one(`SELECT id FROM ${T.accounts} WHERE username=?`, [target])) log('Owner email migration skipped: identifier already exists');
+        else {
+          await db.transaction(async c => {
+            await db.mutate(`UPDATE ${T.accounts} SET username=?,updated_at=? WHERE id=? AND username=?`, [target, Date.now(), owner.id, owner.username], c);
+            await db.mutate(`DELETE FROM ${T.sessions} WHERE user_id=?`, [owner.id], c);
+            await db.mutate(`INSERT INTO ${T.audit}(actor_id,event,target,created_at) VALUES(?,?,?,?)`, [owner.id, 'email_changed', null, Date.now()], c);
+          });
+          log('Admin: Owner login migrated to email');
+        }
       }
       state.mode = db.mode;
     } catch (e) {
@@ -109,7 +129,7 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
     if (!db) return err(res, 503, 'Cơ sở dữ liệu quản trị chưa bật trên máy chủ.');
     if (method !== 'GET' && req.headers.origin !== origin) return err(res, 403, 'Invalid origin');
     if (p === '/api/admin/login' && method === 'POST') {
-      const data = await body(req); const name = username(data.username) || '';
+      const data = await body(req); const name = username(data.email || data.username) || '';
       if (!rate(req, name) || busy >= 3) return err(res, 429, 'Quá nhiều lần thử. Hãy thử lại sau.');
       busy++;
       try {
@@ -146,13 +166,39 @@ async function createAdmin({ env = process.env, root, port = 10000, log = consol
         return json(res, 200, { ok: true }, { 'Set-Cookie': cookie('', 0) });
       } finally { busy--; }
     }
+    if (p === '/api/admin/email' && method === 'POST') {
+      const data = await body(req);
+      const target = email(data.email);
+      if (!target) return err(res, 400, 'Email không hợp lệ.');
+      if (target === user.username) return json(res, 200, { ok: true, changed: false });
+      if (!rate(req, user.username) || busy >= 3) return err(res, 429, 'Thử lại sau.');
+      busy++;
+      try {
+        if (!(await verify(data.password, user.password_hash))) return err(res, 401, 'Mật khẩu hiện tại không đúng.');
+        const current = await session(req);
+        if (!current || current.password_hash !== user.password_hash || current.username !== user.username) return err(res, 401, 'Phiên đã thay đổi.');
+        if (await getUser(target)) return err(res, 409, 'Email đã được sử dụng.');
+        try {
+          await db.transaction(async c => {
+            const changed = await db.mutate(`UPDATE ${T.accounts} SET username=?,updated_at=? WHERE id=? AND username=? AND password_hash=?`, [target, now(), user.id, user.username, user.password_hash], c);
+            if (Number(changed.rowCount ?? changed.changes) !== 1) throw Object.assign(new Error('Tài khoản đã thay đổi.'), { status: 409 });
+            await db.mutate(`DELETE FROM ${T.sessions} WHERE user_id=?`, [user.id], c);
+            await audit(user.id, 'email_changed', null, c);
+          });
+        } catch (e) {
+          if (e.code === '23505' || String(e.message).includes('UNIQUE constraint failed')) return err(res, 409, 'Email đã được sử dụng.');
+          throw e;
+        }
+        return json(res, 200, { ok: true, changed: true }, { 'Set-Cookie': cookie('', 0) });
+      } finally { busy--; }
+    }
     if (user.role !== 'owner') return err(res, 403, 'Chỉ chủ sở hữu có quyền quản lý tài khoản.');
     if (p === '/api/admin/cloud-overview' && method === 'GET') return json(res, 200, { ok: true, ...(await cloudDb.overview(db, cloud)) });
     if (p === '/api/admin/accounts' && method === 'GET') return json(res, 200, { ok: true, accounts: (await db.many(`SELECT id,username,role,active,created_at FROM ${T.accounts} ORDER BY id`)).map(safeUser) });
     if (p === '/api/admin/audit' && method === 'GET') return json(res, 200, { ok: true, events: await db.many(`SELECT a.event,a.target,a.created_at,b.username AS actor FROM ${T.audit} a LEFT JOIN ${T.accounts} b ON b.id=a.actor_id ORDER BY a.id DESC LIMIT 100`) });
     if (p === '/api/admin/accounts' && method === 'POST') {
-      const data = await body(req); const name = username(data.username);
-      if (!name || !passwordOK(data.password)) return err(res, 400, 'Tên đăng nhập 3–32 ký tự thường; mật khẩu 12–128 ký tự.');
+      const data = await body(req); const name = email(data.email || data.username);
+      if (!name || !passwordOK(data.password)) return err(res, 400, 'Email hợp lệ; mật khẩu 12–128 ký tự.');
       if (await getUser(name)) return err(res, 409, 'Tên đăng nhập đã tồn tại.');
       if (busy >= 3) return err(res, 429, 'Thử lại sau.');
       busy++;

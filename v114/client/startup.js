@@ -58,11 +58,11 @@
 
   function wrap() {
     const A = window.LQAuth, D = window.LQDevice;
-    if (A && typeof A.start === 'function' && D && typeof D.ask === 'function' && !window.__lqVocaltPreviewMode) {
+    if (A && typeof A.start === 'function' && D && typeof D.ask === 'function') {
       const start0 = A.start; let once = null;
       A.start = function () { return (once ||= Promise.resolve().then(() => start0.apply(A, arguments))); };
       const ask0 = D.ask;
-      D.ask = async function () { const r = await ask0.apply(D, arguments); S.log.push('login'); try { await A.start(); } catch {} gameStarted = true; return r; };
+      D.ask = async function () { const r = await ask0.apply(D, arguments); S.log.push('login'); await A.start(); if (!A.getUser?.() || A.getUser().is_anonymous) throw new Error('A verified account is required.'); gameStarted = true; return r; };
     } else gameStarted = true;
     const C = window.LQ1126Intro;
     if (C && typeof C.isPlaying === 'function') { const c0 = C.isPlaying; C.isPlaying = function () { if (c0.apply(C, arguments)) return true; const p = phase(); return p === 'film' || p === 'test'; }; }

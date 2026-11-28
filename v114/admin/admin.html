@@ -38,7 +38,7 @@
   <section class="card" id="login">
     <h2>Đăng nhập quản trị</h2>
     <form id="loginForm" autocomplete="on">
-      <label for="u">Tên đăng nhập</label><input id="u" name="username" autocomplete="username" required>
+      <label for="u">Email quản trị (hoặc tên cũ trước khi chuyển đổi)</label><input id="u" name="username" inputmode="email" autocomplete="username" required>
       <label for="p">Mật khẩu</label><input id="p" name="password" type="password" autocomplete="current-password" required>
       <div class="row" style="margin-top:12px"><button class="primary" type="submit">Đăng nhập</button></div>
       <div class="msg" id="loginMsg" role="status"></div>
@@ -63,6 +63,16 @@
       <div class="msg" id="pwMsg" role="status"></div>
     </section>
 
+    <section class="card">
+      <h2>Đổi email đăng nhập quản trị</h2>
+      <p class="muted">Giữ nguyên quyền và mật khẩu hiện tại. Email này là tên đăng nhập quản trị riêng, không tự cấp quyền cho tài khoản người chơi Google/Supabase.</p>
+      <form id="emailForm" class="row">
+        <div><label for="newEmail">Email mới</label><input id="newEmail" type="email" maxlength="254" autocomplete="email" required></div>
+        <div><label for="emailPw">Mật khẩu hiện tại</label><input id="emailPw" type="password" autocomplete="current-password" required></div>
+        <div style="flex:0 0 auto"><button type="submit">Đổi email</button></div>
+      </form>
+      <div class="msg" id="emailMsg" role="status"></div>
+    </section>
     <div id="ownerArea" hidden>
       <section class="card">
         <h2>Người chơi &amp; lưu tiến trình đám mây</h2>
@@ -73,9 +83,9 @@
       </section>
       <section class="card">
         <h2>Tài khoản quản trị</h2>
-        <table><thead><tr><th>Tên đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Tạo lúc</th><th></th></tr></thead><tbody id="accounts"></tbody></table>
+        <table><thead><tr><th>Email / tên cũ</th><th>Vai trò</th><th>Trạng thái</th><th>Tạo lúc</th><th></th></tr></thead><tbody id="accounts"></tbody></table>
         <form id="newForm" class="row" style="margin-top:14px">
-          <div><label for="nu">Tên đăng nhập mới (3–32 ký tự thường)</label><input id="nu" pattern="[a-z0-9][a-z0-9_.\-]{2,31}" required></div>
+          <div><label for="nu">Email Admin mới</label><input id="nu" type="email" maxlength="254" autocomplete="off" required></div>
           <div><label for="npw">Mật khẩu (12–128 ký tự)</label><input id="npw" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></div>
           <div style="flex:0 0 auto"><button type="submit">Tạo Admin</button></div>
         </form>
@@ -92,7 +102,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const EVENTS = { owner_created: 'Tạo Owner', login: 'Đăng nhập', logout: 'Đăng xuất', password_changed: 'Đổi mật khẩu', admin_created: 'Tạo Admin', admin_enabled: 'Bật Admin', admin_disabled: 'Khoá Admin', owner_password_reset: 'Đặt lại mật khẩu Owner' };
+  const EVENTS = { owner_created: 'Tạo Owner', login: 'Đăng nhập', logout: 'Đăng xuất', password_changed: 'Đổi mật khẩu', admin_created: 'Tạo Admin', admin_enabled: 'Bật Admin', admin_disabled: 'Khoá Admin', owner_password_reset: 'Đặt lại mật khẩu Owner', email_changed: 'Đổi email đăng nhập' };
   const time = (ms) => (ms ? new Date(Number(ms)).toLocaleString('vi-VN') : '');
   const say = (el, text, ok) => { el.textContent = text || ''; el.className = 'msg ' + (text ? (ok ? 'ok' : 'bad') : ''); };
   async function api(path, method = 'GET', body) {
@@ -156,6 +166,16 @@
     ev.preventDefault();
     try { await api('/api/admin/password', 'POST', { oldPassword: $('op').value, newPassword: $('np').value }); say($('pwMsg'), 'Đã đổi mật khẩu. Hãy đăng nhập lại.', true); setTimeout(() => location.reload(), 1200); }
     catch (e) { say($('pwMsg'), e.message); }
+  };
+  $('emailForm').onsubmit = async (ev) => {
+    ev.preventDefault();
+    try {
+      const v = await api('/api/admin/email', 'POST', { email: $('newEmail').value.trim(), password: $('emailPw').value });
+      $('emailPw').value = '';
+      if (v.changed === false) return say($('emailMsg'), 'Email không thay đổi.', true);
+      say($('emailMsg'), 'Đã đổi email. Hãy đăng nhập lại bằng email mới.', true);
+      setTimeout(() => location.reload(), 1000);
+    } catch (e) { $('emailPw').value = ''; say($('emailMsg'), e.message); }
   };
   $('newForm').onsubmit = async (ev) => {
     ev.preventDefault();
